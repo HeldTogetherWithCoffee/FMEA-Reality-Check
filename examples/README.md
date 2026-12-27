@@ -59,6 +59,16 @@ To follow along, open the tool and load these four files:
 
 **What I take from it:** finding a bad part only helps if someone knows what to do next. This one is marked "worth checking", not a contradiction.
 
+## Three more, with real readings
+
+These use real readings published by NIST, the US standards institute. NIST didn't publish an FMEA with them, so I made up the ratings, the review date and the control plan wording. The readings and spec limits are theirs.
+
+| Example | What happens |
+|---|---|
+| [Steel pins](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/#example-pins) | Three machines, one rating of **3** copied to all of them. Two of the machines made 10 bad pins out of 60. [Source](https://www.itl.nist.gov/div898/handbook/ppc/section5/ppc52.htm) |
+| [Oxide film](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/#example-film) | A rating of **4** that holds up. The data agrees, and the tool says so. [Source](https://www.itl.nist.gov/div898/handbook/ppc/section5/ppc51.htm) |
+| [Kilogram check](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/#example-kilogram) | NIST found that this process changed after 1985. The tool, given a review date at the end of 1984, finds it too. [Source](https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3521.htm) |
+
 ## The full picture
 
 The tool also shows what agreed and what it could not check.

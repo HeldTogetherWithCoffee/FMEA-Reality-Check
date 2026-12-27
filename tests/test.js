@@ -37,6 +37,12 @@ const zlib=require('zlib'),readPdf=u=>{const b=Buffer.from(u),t=b.toString('lati
 {let s=7;const u=()=>(s=s*16807%2147483647)/2147483647,g=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u()),x=Array.from({length:300},()=>Math.exp(g()*.6)),c=E.capability(x,NaN,9);
  assert.equal(c.how,'bent');assert(c.normalPpm<c.ppm);assert(E.capability(x.map(()=>g()),-9,9).how==='normal');
  let v=0,bad=0;for(let k=0;k<200;k++){const p=Array.from({length:200},(_,i)=>({t:i*864e5,v:v=.9*v+g()})),q=E.stability(p,99*864e5);if(Math.abs(q.shift)>=.5&&Math.abs(q.tr)>=3)bad++}console.log('wandering but unchanged, called a shift:',bad,'of 200');assert(bad<40)}
+// Built-in demos on real NIST readings give the story they are described with
+{const {DEMOS}=new Function(src+';return{DEMOS}')(),run=id=>{const T=DEMOS.find(d=>d.id===id).tables(),X={};for(const k in T){const r=E.records(E.makeTab(T[k],k),k,E.DEFAULTS);assert.equal(r.warn.length,0,id+' '+k+' '+r.warn);X[k]=r.out}return E.analyse(X,E.DEFAULTS)};
+ const show=(id,A)=>console.log('demo',id,A.rows.map(r=>[r.est,...Object.entries(r.res).map(([k,v])=>k+':'+v.st+' '+v.why)].join(' | ')));
+ const p=run('pins'),f=run('film'),k=run('kilogram');show('pins',p);show('film',f);show('kilogram',k);
+ assert.deepEqual(p.rows.map(r=>r.cap.out),[0,10,10]);assert.equal(p.rows[1].res.occurrence.st,'bad');assert.equal(p.rows[2].res.occurrence.st,'bad');
+ assert.equal(f.rows[0].cap.ppk.toFixed(3),'1.273');assert.equal(f.findings.length,0);assert.equal(k.rows[0].res.stability.st,'bad')}
 const pdfTests=(async()=>{
  const A=E.analyse(D,E.DEFAULTS),key=A.findings[0].key,opt={set:E.DEFAULTS,files:['a.csv'],date:'1 January 2026'};
  const p=readPdf(await makeReport({...opt,A,notes:{[key]:'Check the insert log'}}));for(const w of ['Check the insert log','Limits used','4','Contradiction','Page 1 of '+p.pages])assert(p.text.includes(w),w);

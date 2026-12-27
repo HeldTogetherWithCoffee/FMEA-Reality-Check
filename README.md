@@ -8,7 +8,7 @@ The proof is usually lying around: a control plan in one folder, measurements in
 
 It is one web page. Free, no sign-up, and your files stay on your computer.
 
-**[Open the tool](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/)** and pick **See an example** if you just want to look around.
+**[Open the tool](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/)** and pick **See an example** if you just want to look around. You can flip between four examples, and three of them use real readings published by NIST.
 
 [![A 38-second walk through the tool, from adding files to the PDF report](docs/images/demo.webp)](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/docs/demo.mp4)
 
@@ -96,4 +96,4 @@ You only need [Node.js](https://nodejs.org). The first command tests the calcula
 
 Found a bug, or a PFMEA it can't read? Open an issue. Please take out anything confidential first.
 
-The example files are simulated and don't come from any company. [MIT licence](LICENSE): use it, change it, share it.
+The housing example is simulated. The other three use real readings from NIST with FMEA ratings I made up around them. None of it comes from a company's files. [MIT licence](LICENSE): use it, change it, share it.

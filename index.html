@@ -64,6 +64,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:26px 20px}.sum div{border-radius:14px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.35}.sum b{display:block;font-size:42px;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}
 .sum .h{background:var(--hot);border-color:var(--hot);color:#1d1208}.sum .w{background:var(--warn);border-color:var(--warn)}
+#demobox p{margin:0 0 8px}#demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:30px}#demos button{flex-direction:column;align-items:flex-start;gap:0;text-align:left;border-color:var(--line);padding:10px 16px;line-height:1.35}#demos b{font-weight:600}#demos small{font-weight:400;color:var(--soft);font-size:14px}#demos [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--warn)}#demos [aria-pressed=true] small{color:var(--ink)}#source{max-width:760px}a{color:inherit;text-underline-offset:3px}
 .dial{margin-top:14px}.dial button{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:8px 0;font-weight:400;line-height:1.3}
 .dial button:hover{background:#fff3e2}.ends{display:flex;justify-content:space-between;margin-left:280px;font-size:14px;color:var(--soft)}
 .track{position:relative;height:30px;margin-inline:16px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc((100% - 1px)/9))}
@@ -92,7 +93,7 @@ dialog{border:0;border-radius:16px;background:var(--panel);color:inherit;max-wid
 .enter .track .dat{animation:slide .9s calc(.4s + var(--i)*90ms) cubic-bezier(.6,0,.2,1) backwards}.enter .track i{animation:grow .9s calc(.4s + var(--i)*90ms) cubic-bezier(.6,0,.2,1) backwards}
 .enter .chart polyline{stroke-dasharray:1;animation:line 1.6s .5s ease-out backwards}.enter .chart .dot{animation:fade .3s 1.7s backwards}@keyframes fade{from{opacity:0}}
 }
-@media(max-width:800px){.home,.file,article{grid-template-columns:minmax(0,1fr)}.four,.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.drop{min-height:220px}}
+@media(max-width:800px){.home,.file,article{grid-template-columns:minmax(0,1fr)}.four,.sum,#demos{grid-template-columns:repeat(2,minmax(0,1fr))}.drop{min-height:220px}}
 @media(max-width:680px){.tool{padding:9px 9px;font-size:13.5px;white-space:nowrap}.bar .wrap{gap:6px}.bar .link{font-size:13.5px;white-space:nowrap;margin-bottom:1px}.steps span{display:none}#where{display:block}.dial button{grid-template-columns:minmax(0,1fr);gap:4px}.ends{margin-left:0}.rates{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:minmax(0,1fr) 110px}
 .cells span{font-size:15px;height:46px}.cells b{font-size:19px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0 4px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft)}}
@@ -123,6 +124,7 @@ dialog{border:0;border-radius:16px;background:var(--panel);color:inherit;max-wid
 <div class="row apart nav"><button data-go="3">Back</button><div class="row"><button class="link" id="reset">Reset to starting values</button><button class="main" data-go="5">See my results</button></div></div></section>
 
 <section id="p-results" hidden>
+<div id="demobox" class="noprint" hidden><p class="small" id="demolabel">Pick an example</p><div id="demos" role="group" aria-labelledby="demolabel"></div></div>
 <div class="row apart" style="align-items:end"><div><h1 tabindex="-1" id="verdict"></h1><p class="soft" id="source"></p></div><div class="row noprint"><button class="main" id="pdf">Download PDF report</button><button id="copy">Copy as text</button></div></div>
 <div class="sum" id="sum"></div>
 <div class="card" id="dialcard"><div class="row apart"><h2>Occurrence ratings against your data</h2><span class="small"><i class="key"></i>FMEA says<i class="key g"></i>Data suggests</span></div><div class="dial" id="dial"></div></div>
@@ -355,6 +357,23 @@ function sampleTables(){
  for(const[c,m,sp,rep,ops,d]of[['Bore diameter',25.0135,.0036,.00016,[0,.0001,-.0001],4],['Pitch diameter',9.116,.0205,.0062,[.012,-.011,.001],4],['Flange thickness',12,.0225,.0016,[0,.0006,-.0004],4]])
   for(let p=1;p<=10;p++){const v=m+sp*g();ops.forEach((o,j)=>{for(let r=1;r<=3;r++)gage.push([c,'P'+p,'ABC'[j],''+r,(v+o+rep*g()).toFixed(d)])})}
  return{fmea,plan,data,gage}}
+// ---- real readings published by NIST (public domain). The FMEA ratings around them are made up
+const NIST='https://www.itl.nist.gov/div898/handbook/',HEAD={fmea:['ID','Process step','Failure mode','Characteristic','Severity','Occurrence','Detection','Last review'],plan:['Process step','Characteristic','LSL','USL','Control method','Reaction plan'],data:['Date','Characteristic','Value']};
+const PINS=["1247 1264 1252 1253 1263 1251 1254 1239 1235 1257 1271 1253 1265 1254 1243 1240 1246 1244 1271 1241 1251 1238 1255 1234 1235 1266 1250 1246 1243 1248 1248 1235 1243 1265 1270 1229 1250 1248 1252 1243 1255 1237 1235 1264 1239 1266 1242 1231 1232 1244 1233 1237 1244 1254 1247 1254 1258 1260 1235 1273", "1239 1239 1239 1231 1221 1216 1233 1228 1227 1229 1220 1239 1237 1216 1235 1240 1224 1236 1236 1217 1247 1220 1218 1237 1234 1229 1235 1237 1224 1224 1239 1226 1224 1239 1237 1227 1218 1220 1231 1244 1219 1243 1231 1223 1218 1218 1225 1238 1244 1236 1231 1223 1241 1215 1221 1236 1229 1205 1241 1232", "1255 1215 1219 1253 1232 1266 1271 1209 1212 1249 1228 1260 1242 1236 1248 1243 1260 1231 1234 1246 1207 1279 1268 1222 1244 1225 1234 1244 1207 1264 1224 1254 1237 1254 1269 1236 1248 1253 1252 1237 1217 1220 1227 1202 1270 1224 1219 1266 1254 1258 1236 1247 1240 1235 1240 1217 1235 1242 1247 1250"],FILM='546 540 566 564 577 546 543 529 561 556 577 553 563 577 556 540 515 520 548 542 505 487 506 514 568 584 570 545 589 562 569 571 550 550 562 580 560 554 545 546 584 581 567 558 556 560 591 599 593 626 584 559 634 598 569 592 522 535 535 581 527 520 532 539 562 568 548 548 533 553 533 521 555 545 584 572 546 552 586 584 565 557 583 585 582 567 549 533 548 528 563 588 543 540 585 586 580 570 556 569 609 625 570 595 564 555 585 588 564 583 563 558 550 557 538 525 556 547 534 542 552 547 563 578 571 572 575 584 549 546 584 593 567 548 606 607 539 554 533 535 522 521 547 550 610 592 587 587 572 612 566 563 569 609 558 555 577 579 552 558 595 583 599 602 598 616 580 575',KILO='2149 1951836,2163 1949785,2196 1947795,2238 1949223,2426 1952728,2456 1950172,2637 1949191,2658 1946912,2758 1949717,2828 1946766,2828 1952115,2863 1952576,2905 1943922,2905 1949868,2957 1950119,3002 1950662,3002 1943984,3023 1946826,3067 1946286,3328 1943884,3337 1945812,3338 1947232,3339 1944036,3343 1951258,3354 1951992,3356 1950532,3360 1943229,3375 1943039,3382 1943908,3382 1944265,3401 1950940,3401 1942423,3402 1950140,3402 1943997,3471 1951249,3480 1944913,3486 1946149,3528 1945838,3535 1945370,3554 1944111,3583 1949213,3639 1939213,3725 1941918,3785 1944048,3795 1945164,3795 1944348,3849 1946043,4253 1945428,4256 1944764,4394 1945455,4461 1949673,4494 1947514,4523 1949357,4545 1950361,4559 1948108,4561 1950317,4561 1945445,4652 1948382,4676 1950324,4688 1950624,4689 1945943,4736 1949146,4767 1947940,4793 1952737,4849 1946800,4885 1945857,4956 1945041,4990 1950471,5055 1949776,5059 1945337,5060 1946320,5060 1949746,5060 1949578,5121 1948234,5122 1952780,5139 1951346,5144 1951361,5151 1952000,5164 1948437,5171 1950596,5202 1949994,5207 1945018,5220 1951104,5255 1946231,5269 1950418,5278 1945169,5293 1952187,5304 1945963,5311 1951361,5346 1946240,5396 1952267,5403 1951634,5409 1945103,5416 1945056,5446 1948777,5459 1946407,5460 1949652,5465 1942983,5475 1951739,5481 1946179,5485 1950977,5488 1952705,5489 1946708,5509 1945906,5513 1947887,5703 1949657,5726 1945073,5741 1945205,5755 1944903,5756 1947174,5767 1948791,5803 1944142,5809 1943279,5822 1943431,5870 1951034,5894 1948098,5901 1946938,5907 1949175,5911 1946907,5911 1946479,5917 1947025,5918 1943449,5918 1952758,5958 1945366,5962 1943107,5963 1941757,5964 1944877,5966 1950286,5966 1953529,5966 1946749,5967 1943112,5967 1945043,5970 1944215,5971 1946783,5972 1947338,5972 1942965,5972 1942965,5972 1948007,5974 1954186,5976 1945274,5978 1944563,5984 1947038,6001 1945087,6004 1945068,6012 1953248,6017 1954010,6017 1951144,6018 1945766,6018 1945766,6022 1952988,6028 1940143,6029 1947424,6031 1943668,6031 1937900,6031 1942834,6031 1953802,6032 1940812,6035 1943325,6035 1942678,6035 1942678,6039 1941479,6041 1942376,6066 1945083,6081 1941340,6089 1944090,6091 1943733,6103 1944411,6108 1944415,6108 1944415,6112 1955097,6122 1947477,6136 1944680,6146 1944596,6148 1944680,6154 1940648,6157 1939246,6157 1940120,6207 1942234,6215 1937848,6216 1944577,6216 1947299,6217 1944447,6217 1946441,6258 1946499,6279 1942126,6292 1943429,6302 1942879,6315 1948356,6323 1944399,6331 1946733,6376 1944769,6385 1941426,6389 1939112,6400 1944205,6425 1942656,6462 1940541,6480 1944178,6497 1941108,6500 1941254,6501 1943138,6508 1945783,6518 1947197,6525 1946213,6546 1945791,6547 1945214,6558 1946248,6584 1950108,6584 1943155,6608 1944742,6629 1943895,6649 1941520,6650 1939467,6675 1943458,6689 1941401,6698 1944789,6720 1943033,6732 1943883';
+const DEMOS=[
+ {id:'housing',name:'Machined housing',kind:'Simulated, all four checks',note:'You are looking at a simulated machining example, not real production data.',foot:'simulated example',tables:sampleTables},
+ {id:'pins',name:'Steel pins',kind:'Real readings',note:'Real readings: 180 steel pins from three machines, with their real spec limits, published by NIST. The FMEA ratings and control plan are made up: one rating of 3, copied to all three machines.',foot:'real readings, made-up ratings',url:NIST+'ppc/section5/ppc52.htm',tables:()=>{const c=i=>'Pin diameter, machine '+(i+1),s=i=>'Machine '+(i+1);return{
+  fmea:[HEAD.fmea.slice(0,7),...PINS.map((_,i)=>[''+(i+1),s(i),`Pin too thick or thin, machine ${i+1}`,c(i),'7','3','4'])],
+  plan:[HEAD.plan,...PINS.map((_,i)=>[s(i),c(i),'0.122','0.128','Micrometer, 10 pins morning and afternoon','Hold the batch and reset the machine'])],
+  data:[HEAD.data.slice(1),...PINS.flatMap((p,i)=>p.split(' ').map(v=>[c(i),(v/1e4).toFixed(4)]))]}}},
+ {id:'film',name:'Oxide film',kind:'Real readings',note:'Real readings: 168 film thickness readings from a chip furnace, with their real spec limits, published by NIST. The FMEA rating and control plan are made up. This one shows a rating that holds up.',foot:'real readings, made-up ratings',url:NIST+'ppc/section5/ppc51.htm',tables:()=>({
+  fmea:[HEAD.fmea.slice(0,7),['1','Grow oxide film','Film too thick or too thin','Film thickness','7','4','4']],
+  plan:[HEAD.plan,['Grow oxide film','Film thickness','460','660','Thickness gauge, 8 wafers per run','Hold the lot and check the furnace recipe']],
+  data:[HEAD.data.slice(1),...FILM.split(' ').map(v=>['Film thickness',v])]})},
+ {id:'kilogram',name:'Kilogram check',kind:'Real readings',note:'Real readings: 217 checks of a kilogram standard from 1975 to 1988, published by NIST, who found that the process changed after 1985. The FMEA, its review date and the control plan are made up. NIST gives no spec limits, so occurrence cannot be checked.',foot:'real readings, made-up ratings',url:NIST+'mpc/section3/mpc3521.htm',tables:()=>({
+  fmea:[HEAD.fmea,['1','Calibrate kilogram','Weighing result drifts','Check standard (mg)','8','3','4','1984-12-31']],
+  plan:[HEAD.plan,['Calibrate kilogram','Check standard (mg)','','','Check standard in every calibration','Repeat the calibration']],
+  data:[HEAD.data,...KILO.split(',').map(x=>{const[t,v]=x.split(' ');return[new Date(t*864e5).toISOString().slice(0,10),'Check standard (mg)',(-v/1e5).toFixed(5)]})]})}];
 function makeTab(rows,role,comma,known=[]){const t=findTable(rows,role),tab={rows,comma,row:t.row,map:t.map,score:t.score};if(role==='data'&&(t.map.char==null||t.map.value==null)){const w=wideCols(rows,known);if(w.cols.length){tab.wide=w.cols;tab.row=w.row;delete tab.map.char;delete tab.map.value}}return tab}
 function wideCols(rows,known){const K=new Set(known.map(norm));let best={row:0,cols:[]};rows.slice(0,30).forEach((r,row)=>{const cols=r.map((h,i)=>[String(h).trim(),i]).filter(([h])=>h&&K.has(norm(h)));if(cols.length>best.cols.length)best={row,cols}});return best}
 </script>
@@ -417,7 +436,7 @@ async function makeReport({A,set,files,sample,notes={},done={},date,raster}){
  page();
  d.text('FMEA Reality Check',M,y+10,11,b);d.text(date,M+W,y+10,9.5,{...s,al:'r'});d.poly([[M,y+20],[M+W,y+20]],C.line);y+=54;
  y=d.lines(d.wrap(verdict(A),W,22,1),M,y,22,b)+2;
- y=d.lines(d.wrap(sample?'Simulated machining example, not real production data.':'Files: '+files.join(', '),W,9.5),M,y,9.5,s)+8;
+ y=d.lines(d.wrap(sample?sample.note+(sample.url?' Source: '+sample.url:''):'Files: '+files.join(', '),W,9.5),M,y,9.5,s)+8;
  [[t.b,'contradiction'+(t.b===1?'':'s'),C.hot],[t.c,'worth checking',C.warn],[t.n,'failure mode'+(t.n===1?'':'s'),C.panel],[t.none,'check'+(t.none===1?'':'s')+' not run',C.panel]].forEach(([v,l,f],i)=>{if(!v)f=C.panel;const w=(W-36)/4,x=M+i*(w+12);d.rect(x,y,w,64,f,9,f===C.panel?C.line:null);d.text(String(v),x+13,y+33,27,b);d.text(l,x+13,y+51,9.5)});y+=80;
  const g=gaps(A),G=g.slice(0,14);
  if(G.length){const h=74+G.length*25+(g.length>14?14:0),x0=M+206,x1=M+W-30,X=v=>x0+(v-1)/9*(x1-x0);need(h);d.rect(M,y,W,h,C.panel,9,C.line);d.text('Occurrence ratings against your data',M+16,y+25,13,b);
@@ -451,7 +470,7 @@ async function makeReport({A,set,files,sample,notes={},done={},date,raster}){
  head('Limits used',150);d.rect(M,y,W,124,C.panel,9,C.line);T.forEach(([k,v],i)=>{d.text(k,M+16,y+21+i*16,9.5);d.text(v,M+W-16,y+21+i*16,9.5,{b:1,al:'r'})});d.poly([[M+16,y+79],[M+W-16,y+79]],C.line,.6);
  d.text('Highest ppm',M+16,y+110,8.5,s);d.text('Occurrence',M+16,y+95,8.5,s);set.ppm.forEach((p,i)=>{if(i){const x=M+96+(i-1)*48;d.text(String(i+1),x,y+95,9,{b:1,al:'c'});d.text(p.toLocaleString('en'),x,y+110,8.5,{al:'c'})}});d.text('10',M+W-32,y+95,9,{b:1,al:'c'});d.text('higher',M+W-32,y+110,8.5,{al:'c'});y+=140;
  const last=d.wrap('This is a screening aid. It raises questions for the FMEA team. It does not set ratings or certify compliance. Occurrence estimates assume roughly normal data, and one measured characteristic does not represent every cause of a failure.',W,9);need(last.length*12.2);d.lines(last,M,y+6,9,s);
- const N=d.pages.length;d.pages.forEach((_,i)=>d.on(i,()=>{d.text('FMEA Reality Check'+(sample?' (simulated example)':''),M,820,8.5,s);d.text(`Page ${i+1} of ${N}`,M+W,820,8.5,{...s,al:'r'})}));
+ const N=d.pages.length;d.pages.forEach((_,i)=>d.on(i,()=>{d.text('FMEA Reality Check'+(sample?` (${sample.foot})`:''),M,820,8.5,s);d.text(`Page ${i+1} of ${N}`,M+W,820,8.5,{...s,al:'r'})}));
  return d.save('FMEA Reality Check report')}
 </script>
 <script id="ui">
@@ -467,10 +486,12 @@ const MINI={fmea:[['Failure mode','Characteristic','Severity','Occurrence','Dete
  data:[['Date','Characteristic','Value'],['14/01/2026','Bore diameter','25.011'],['14/01/2026','Bore diameter','25.008'],['15/01/2026','Bore diameter','25.013']],
  gage:[['Characteristic','Part','Operator','Trial','Value'],['Bore diameter','P1','A','1','25.006'],['Bore diameter','P1','A','2','25.007'],['Bore diameter','P1','B','1','25.005']]};
 const COLS={fmea:'ID,Process step,Failure mode,Characteristic,Severity,Occurrence,Detection,Last review',plan:'Process step,Characteristic,LSL,USL,Control method,Reaction plan',data:'Date,Characteristic,Value',gage:'Characteristic,Part,Operator,Trial,Value'};
-let raw={},isSample=false,links={},notes={},done={},set=structuredClone(DEFAULTS),A={findings:[],rows:[]},D={},W={},step=-1,showAll=false,fresh=false;
+let raw={},isSample=false,demo=DEMOS[0],kept={},links={},notes={},done={},set=structuredClone(DEFAULTS),A={findings:[],rows:[]},D={},W={},step=-1,showAll=false,fresh=false;
 const toast=t=>{$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',5000)};
-const clear=()=>{raw={};links={};notes={};done={};isSample=false;showAll=false;run()};
-function loadSample(){const S=sampleTables();clear();isSample=true;for(const k in S)raw[k]={name:'Simulated example',sheets:[{name:'',rows:S[k]}],si:0};run()}
+const clear=()=>{kept={};raw={};links={};notes={};done={};isSample=false;showAll=false;run()};
+function loadSample(id='housing'){if(isSample)kept[demo.id]={links,notes,done};demo=DEMOS.find(d=>d.id===id)||DEMOS[0];const S=demo.tables();raw={};({links,notes,done}=kept[demo.id]||{links:{},notes:{},done:{}});showAll=false;isSample=true;for(const k in S)raw[k]={name:demo.name+' example',sheets:[{name:'',rows:S[k]}],si:0};run();tab(A.findings.length?'findings':'all')}
+$('demos').innerHTML=DEMOS.map(d=>`<button data-demo="${d.id}"><b>${d.name}</b><small>${d.kind}</small></button>`).join('');
+$('demos').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.demo===demo.id)return;loadSample(b.dataset.demo);const p=$('p-results');p.classList.remove('enter','fwd','back');void p.offsetWidth;p.classList.add('enter');clearTimeout(go.t);go.t=setTimeout(()=>p.classList.remove('enter'),4000)};
 const known=()=>{const c=[];for(const k of ['plan','fmea'])if(raw[k]?.tab?.map.char!=null)c.push(...records(raw[k].tab,k,set).out.map(x=>x.char));return[...new Set(c)]};
 const complete=k=>{const t=raw[k].tab;return FIELDS[k].need.every(f=>t.map[f]!=null)&&(k!=='data'||t.map.char!=null)||k==='data'&&t.wide?.length};
 const ready=()=>!!D.fmea?.length;
@@ -512,7 +533,8 @@ function fileStep(){
 function paint(){
  const{b,c,n,none}=tally(A),i=x=>`style="--i:${x}"`;
  $('verdict').textContent=verdict(A);
- $('source').textContent=isSample?'You are looking at a simulated machining example, not real production data.':'From '+KEYS.filter(k=>D[k]).map(k=>raw[k].name).join(', ')+'.';
+ $('demobox').hidden=!isSample;for(const b of $('demos').children)b.setAttribute('aria-pressed',b.dataset.demo===demo.id);
+ $('source').textContent=isSample?demo.note:'From '+KEYS.filter(k=>D[k]).map(k=>raw[k].name).join(', ')+'.';if(isSample&&demo.url)$('source').insertAdjacentHTML('beforeend',` <a href="${demo.url}" target="_blank" rel="noopener">See the source</a>`);
  $('sum').innerHTML=[[b,'contradiction'+(b===1?'':'s'),'h'],[c,'worth checking','w'],[n,'failure mode'+(n===1?'':'s'),''],[none,'check'+(none===1?'':'s')+' not run, evidence missing','']].map(([v,l,k],j)=>`<div class="${v?k:''}" ${i(j)}><b>${v}</b>${l}</div>`).join('');
  const all=gaps(A),G=showAll?all:all.slice(0,10);
  $('dial').innerHTML=all.length?`<div class="ends"><span>1 rare</span><span>10 very frequent</span></div>`+G.map((r,j)=>{const o=r.f.o,e=r.est,ok=r.res.occurrence.st==='ok',x=v=>(v-1)/9*100,same=o===e;
@@ -553,7 +575,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 $('home').onclick=()=>go(-1);$('how').onclick=()=>$('method').showModal();
 $('begin').onclick=()=>{if(isSample)clear();go(0)};$('sample').onclick=()=>{if(!isSample&&raw.fmea&&!confirm('Opening the example removes the files and notes you have added. Continue?'))return;loadSample();go(5)};
 $('again').onclick=()=>{if(!isSample&&!confirm('Remove these files and notes, and start again?'))return;clear();go(0)};
-const tab=t=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.tab===t);$('findings').hidden=t!=='findings';$('all').hidden=t!=='all'};
+function tab(t){for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.tab===t);$('findings').hidden=t!=='findings';$('all').hidden=t!=='all'}
 $('tabs').onclick=e=>{if(e.target.dataset.tab)tab(e.target.dataset.tab)};
 $('dial').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){showAll=!showAll;return paint()}tab(b.dataset.f?'findings':'all');(b.dataset.f?$('f-'+b.dataset.f):$('tabs')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('links').onchange=e=>{const k=e.target.dataset.link;if(!k)return;e.target.value?links[k]=e.target.value:delete links[k];run();$('l-'+k)?.focus()};
@@ -577,9 +599,9 @@ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequen
 const raster=(s,z,b)=>{const q=4,font=`${b?600:400} ${z*q}px Geist,"Segoe UI",system-ui,sans-serif`;cx.font=font;const pw=Math.max(1,Math.ceil(cx.measureText(s).width)),ph=Math.ceil(z*q*1.5);cv.width=pw;cv.height=ph;cx.font=font;cx.fillText(s,0,z*q*1.08);const a=cx.getImageData(0,0,pw,ph).data,alpha=new Uint8Array(pw*ph);for(let i=0;i<alpha.length;i++)alpha[i]=a[i*4+3];return{w:pw/q,pw,ph,alpha}};
 $('pdf').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Making your PDF…';try{
  const now=new Date(),iso=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
- const u=await makeReport({A,set,notes,done,raster,sample:isSample,files:KEYS.filter(k=>D[k]).map(k=>raw[k].name),date:now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})});
+ const u=await makeReport({A,set,notes,done,raster,sample:isSample&&demo,files:KEYS.filter(k=>D[k]).map(k=>raw[k].name),date:now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})});
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download=`FMEA-reality-check-${iso}.pdf`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast('PDF downloaded.')}
  catch(x){console.error(x);toast('The PDF could not be made. Use Copy as text instead.')}b.disabled=false;b.textContent='Download PDF report'};
-settings();run();if(location.hash==='#example'){loadSample();go(5,false)}history.replaceState({s:step},'');
+settings();run();if(/^#example/.test(location.hash)){loadSample(location.hash.slice(9));go(5,false)}history.replaceState({s:step},'');
 }
 </script></body></html>

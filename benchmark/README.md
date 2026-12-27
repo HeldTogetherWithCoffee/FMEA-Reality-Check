@@ -66,7 +66,7 @@ I left out sensors that barely change, sit on one value or have under 1,000 read
 node benchmark/run.js
 ```
 
-It downloads about 60 MB from the original publishers the first time, then takes a few seconds. No data is copied into this repo. To score the old version:
+It downloads about 60 MB from the original publishers the first time, then takes a few seconds. The downloads stay on your computer; only the three NIST sets used as examples in the tool are built into the page. To score the old version:
 
 ```
 git show 74d9565:index.html > old.html
