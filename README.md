@@ -10,8 +10,9 @@ It is one web page. Free, no sign-up, and your files stay on your computer.
 
 **[Open the tool](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/)** and pick **See an example** if you just want to look around. You can flip between four examples, and three of them use real readings published by NIST.
 
-[![A 38-second walk through the tool, from adding files to the PDF report](docs/images/demo.webp)](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/docs/demo.mp4)
-
+<p align="center">
+  <a href="https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/docs/demo.mp4"><img src="docs/images/demo.webp" alt="A 38-second walk through the tool, from adding files to the PDF report" width="432"></a>
+</p>
 
 ## What it looks for
 
