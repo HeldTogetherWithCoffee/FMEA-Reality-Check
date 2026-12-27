@@ -12,7 +12,6 @@ It is one web page. Free, no sign-up, and your files stay on your computer.
 
 [![A 38-second walk through the tool, from adding files to the PDF report](docs/images/demo.webp)](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/docs/demo.mp4)
 
-*Click for the full-size video (38 seconds, no sound).*
 
 ## What it looks for
 
