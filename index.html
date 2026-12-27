@@ -24,7 +24,7 @@ select,input{width:100%}input[type=checkbox]{width:22px;min-height:22px;accent-c
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.apart{justify-content:space-between}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.6vw,30px)}
 .bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
-.name{border:0;background:none;padding:8px 0;font-weight:600;font-size:17px}
+.bar .wrap{align-items:flex-end;padding-block:12px 0}.bar .link{margin-bottom:4px}.tools{display:flex;gap:6px}.tool{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:none;padding:10px 18px;margin-bottom:-1px;font-size:16px}.tool[aria-current]{background:var(--bg);font-weight:600;box-shadow:inset 0 3px 0 var(--hot)}.tool:disabled{color:#8b8171;background:#efe5cf;cursor:not-allowed;opacity:1}
 
 .steps{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .steps li{position:relative;text-align:center}
@@ -93,13 +93,13 @@ dialog{border:0;border-radius:16px;background:var(--panel);color:inherit;max-wid
 .enter .chart polyline{stroke-dasharray:1;animation:line 1.6s .5s ease-out backwards}.enter .chart .dot{animation:fade .3s 1.7s backwards}@keyframes fade{from{opacity:0}}
 }
 @media(max-width:800px){.home,.file,article{grid-template-columns:minmax(0,1fr)}.four,.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.drop{min-height:220px}}
-@media(max-width:680px){.steps span{display:none}#where{display:block}.dial button{grid-template-columns:minmax(0,1fr);gap:4px}.ends{margin-left:0}.rates{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:minmax(0,1fr) 110px}
+@media(max-width:680px){.tool{padding:9px 9px;font-size:13.5px;white-space:nowrap}.bar .wrap{gap:6px}.bar .link{font-size:13.5px;white-space:nowrap;margin-bottom:1px}.steps span{display:none}#where{display:block}.dial button{grid-template-columns:minmax(0,1fr);gap:4px}.ends{margin-left:0}.rates{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:minmax(0,1fr) 110px}
 .cells span{font-size:15px;height:46px}.cells b{font-size:19px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0 4px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft)}}
 @media print{.noprint,.bar,.steps,#where,.nav{display:none!important}article,.card{break-inside:avoid}*{print-color-adjust:exact}}
 </style></head><body>
 
-<header class="bar"><div class="wrap"><button class="name" id="home">FMEA Reality Check</button><button class="link" id="how">How it decides</button></div></header>
+<header class="bar"><div class="wrap"><nav class="tools" aria-label="Tools"><button class="tool" id="home" aria-current="page">FMEA Reality Check</button><button class="tool" disabled>Coming soon</button></nav><button class="link" id="how">How it decides</button></div></header>
 <nav class="wrap" id="stepper" aria-label="Steps" hidden><ol class="steps" id="steps"></ol><p id="where" class="small"></p></nav>
 
 <main class="wrap">
@@ -133,11 +133,11 @@ dialog{border:0;border-radius:16px;background:var(--panel);color:inherit;max-wid
 </main>
 
 <dialog id="method" aria-labelledby="mh"><div class="row apart"><h2 id="mh">How it decides</h2><form method="dialog"><button>Close</button></form></div>
-<p><b>Occurrence.</b> Estimates the out-of-spec rate from Ppk, assuming a normal distribution, then looks it up in your rating table. It says “contradiction” only if the optimistic end of the 95% interval still disagrees. It needs 25 readings.</p>
+<p><b>Occurrence.</b> Estimates how many parts fall outside the limits, then looks that up in your rating table. If the readings are clearly skewed it fits a skewed curve. If they fit no usual shape, it counts the bad ones it can see and says so. It says “contradiction” only if the optimistic end of the 95% interval still disagrees. It needs 25 readings.</p>
 <p><b>Detection.</b> Runs a crossed Gage R&amp;R by ANOVA and compares the gauge with your limit, as a share of tolerance when there are two spec limits, otherwise of study variation.</p>
 <p><b>Coverage.</b> Looks for a control plan entry and a written reaction plan.</p>
-<p><b>Stability.</b> Compares readings after the last FMEA review with control limits set from the readings before it. It needs 20 before and 10 after.</p>
-<p><b>False alarms.</b> In 2,000 simulated processes that were stable and correctly rated, 25 were wrongly called a contradiction and 233 were marked worth checking. Treat “worth checking” as a prompt to look, not a problem.</p>
+<p><b>Stability.</b> Compares readings after the last FMEA review with control limits set from the readings before it. It needs 20 before and 10 after. If the process wanders slowly by itself, it asks for stronger proof before calling a shift.</p>
+<p><b>False alarms.</b> In 2,000 simulated processes that were stable and correctly rated, 36 were wrongly called a contradiction and 52 were marked worth checking. It has also been tested on real factory data: <a href="https://github.com/HeldTogetherWithCoffee/FMEA-Reality-Check/tree/main/benchmark">see the benchmark</a>. Treat “worth checking” as a prompt to look, not a problem.</p>
 <p><b>What it cannot know.</b> One measured characteristic does not represent every cause of a failure, and a gauge study is only one part of a detection rating. So this tool raises questions for the team. It never proposes a new rating, and it does not certify compliance.</p></dialog>
 <div id="toast" role="status"></div>
 
@@ -223,11 +223,21 @@ function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const f=Math.exp(lgam(a+
  const cf=(a,b,x)=>{const T=1e-300;let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<T?T:d);let h=d;for(let m=1;m<300;m++){let k=m*(b-m)*x/((a+2*m-1)*(a+2*m));d=1/(1+k*d||T);c=1+k/c||T;h*=d*c;k=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));d=1/(1+k*d||T);c=1+k/c||T;const z=d*c;h*=z;if(Math.abs(z-1)<1e-12)break}return h};
  return x<(a+1)/(a+b+2)?f*cf(a,b,x)/a:1-f*cf(b,a,1-x)/b}
 const fP=(F,a,b)=>betai(b/2,a/2,b/(b+a*F));
+const med=a=>{const s=[...a].sort((x,y)=>x-y),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
+// Anderson-Darling: true when the readings are clearly not bell-shaped (1% level)
+function notNormal(x){const n=x.length,m=mean(x),s=sd(x),z=[...x].sort((a,b)=>a-b).map(v=>(v-m)/s);let A=0;for(let i=0;i<n;i++)A+=(2*i+1)*(Math.log(Math.max(1e-300,1-tail(z[i])))+Math.log(Math.max(1e-300,tail(z[n-1-i]))));A=-n-A/n;return A*(1+.75/n+2.25/n/n)>1.035}
+// Yeo-Johnson: finds the bend that makes skewed readings bell-shaped, so the limits can be bent the same way
+function straighten(x){const c=med(x),k=sd(x),f=(v,L)=>{const y=(v-c)/k;return y>=0?(Math.abs(L)<1e-6?Math.log1p(y):((y+1)**L-1)/L):(Math.abs(L-2)<1e-6?-Math.log1p(-y):-((1-y)**(2-L)-1)/(2-L))},J=x.reduce((s,v)=>{const y=(v-c)/k;return s+Math.sign(y)*Math.log1p(Math.abs(y))},0);
+ const cost=L=>x.length*Math.log(sd(x.map(v=>f(v,L))))-(L-1)*J;let a=-4,b=6;for(let i=0;i<40;i++){const p=a+(b-a)*.382,q=a+(b-a)*.618;cost(p)<cost(q)?b=q:a=p}const L=(a+b)/2;return v=>f(v,L)}
+// Clopper-Pearson: the 95% range for the true share when k of n were bad
+function share(k,n){const find=(a,b,p)=>{let l=0,h=1;for(let i=0;i<50;i++){const m=(l+h)/2;betai(a,b,m)<p?l=m:h=m}return(l+h)/2};return[k?find(k,n-k+1,.025):0,k<n?find(k+1,n-k,.975):1]}
 function capability(x,l,u){
- const n=x.length,m=mean(x),s=sd(x),w=mean(x.slice(1).map((v,i)=>Math.abs(v-x[i])))/1.128,side=q=>Math.min(isNaN(l)?1/0:(m-l)/(3*q),isNaN(u)?1/0:(u-m)/(3*q));
- const ppk=side(s),se=Math.sqrt(1/(9*n)+ppk*ppk/(2*(n-1)));
- const ppm=1e6*((isNaN(l)?0:tail((m-l)/s))+(isNaN(u)?0:tail((u-m)/s)));
- return{n,m,s,w,ppk,cpk:side(w),lo:ppk-1.96*se,hi:ppk+1.96*se,ppm,best:Math.min(ppm,1e6*tail(3*(ppk+1.96*se))),out:x.filter(v=>v<l||v>u).length,skew:n/((n-1)*(n-2))*x.reduce((a,v)=>a+((v-m)/s)**3,0)}}
+ const n=x.length,m=mean(x),s=sd(x),w=mean(x.slice(1).map((v,i)=>Math.abs(v-x[i])))/1.128,side=(m,q,l,u)=>Math.min(isNaN(l)?1/0:(m-l)/(3*q),isNaN(u)?1/0:(u-m)/(3*q));
+ const model=(m,s,l,u)=>{const ppk=side(m,s,l,u),se=Math.sqrt(1/(9*n)+ppk*ppk/(2*(n-1))),ppm=1e6*((isNaN(l)?0:tail((m-l)/s))+(isNaN(u)?0:tail((u-m)/s)));return{ppk,lo:ppk-1.96*se,hi:ppk+1.96*se,ppm,best:Math.min(ppm,1e6*tail(3*(ppk+1.96*se)))}};
+ const raw=model(m,s,l,u),out=x.filter(v=>v<l||v>u).length,[a,b]=share(out,n).map(v=>v*1e6),clamp=v=>Math.min(b,Math.max(a,v));let how='normal',{ppm,best}=raw;
+ if(notNormal(x)){const f=straighten(x),y=x.map(f);if(!notNormal(y)){how='bent';({ppm,best}=model(mean(y),sd(y),isNaN(l)?l:f(l),isNaN(u)?u:f(u)))}else{how='counted';ppm=1e6*out/n;best=a}}
+ // whatever the model says, it must fit the number of bad parts actually seen
+ return{n,m,s,w,ppk:raw.ppk,lo:raw.lo,hi:raw.hi,cpk:side(m,w,l,u),normalPpm:raw.ppm,ppm:clamp(ppm),best:clamp(best),how,out}}
 function occFrom(ppm,T){for(let i=1;i<9;i++)if(ppm<=T[i])return i+1;return 10}
 function gageRR(rows,tol){
  const P=[...new Set(rows.map(r=>r.part))],O=[...new Set(rows.map(r=>r.op))],p=P.length,o=O.length;
@@ -241,14 +251,19 @@ function gageRR(rows,tol){
  const rep=E,opr=nn((so/b-D)/(p*r)),int=pool?0:nn((mpo-me)/r),part=nn((sp/a-D)/(o*r)),grr=rep+opr+int,tot=grr+part;
  if(!(tot>0))return{err:'the gauge study readings do not vary'};
  return{p,o,r,grr:Math.sqrt(grr),part:Math.sqrt(part),pInt,pool,rep:Math.sqrt(rep),repro:Math.sqrt(opr+int),sv:100*Math.sqrt(grr/tot),tol:tol>0?600*Math.sqrt(grr)/tol:NaN,ndc:Math.max(1,Math.floor(1.41*Math.sqrt(part/(grr||1e-300))))}}
+// How many independent readings a series is worth. Slow-moving processes repeat themselves, so 100 readings can count as 20
+function worth(a,b){const d=[a,b].map(x=>{const m=mean(x);return x.map(v=>v-m)}),v0=d.flat().reduce((s,x)=>s+x*x,0);let sum=0,r1=0;for(let k=1;k<Math.min(a.length,b.length)-1;k++){const r=d.reduce((s,x)=>{for(let i=k;i<x.length;i++)s+=x[i]*x[i-k];return s},0)/v0;if(k===1)r1=Math.max(0,r);if(r<.05)break;sum+=r}return{f:1+2*sum,r1}}
 function stability(pts,when){
  const day=Math.floor(when/864e5),b=pts.filter(p=>Math.floor(p.t/864e5)<=day).map(p=>p.v),a=pts.filter(p=>Math.floor(p.t/864e5)>day).map(p=>p.v);
  if(b.length<20||a.length<10)return{err:`needs 20 readings before the review and 10 after; found ${b.length} and ${a.length}`};
  const m=mean(b),w=mean(b.slice(1).map((v,i)=>Math.abs(v-b[i])))/1.128;if(!w)return{err:'the readings do not vary'};
- const ucl=m+3*w,lcl=m-3*w,beyond=a.filter(v=>v>ucl||v<lcl).length;let run=0,k=0,side=0;
- for(const v of a){const q=Math.sign(v-m);k=q&&q===side?k+1:1;side=q;run=Math.max(run,q?k:0)}
- const shift=(mean(a)-m)/w,t=(mean(a)-m)/Math.sqrt(sd(a)**2/a.length+sd(b)**2/b.length);
- return{m,w,ucl,lcl,beyond,run,far:a.some(v=>Math.abs(v-m)>4.5*w),shift,t,na:a.length,nb:b.length,after:mean(a)}}
+ const s=Math.max(w,sd(b)),ucl=m+3*w,lcl=m-3*w,off=x=>x.filter(v=>v>ucl||v<lcl).length,beyond=off(a),mid=med(b),{f,r1}=worth(b,a);let run=0,k=0,side=0;
+ for(const v of a){const q=Math.sign(v-mid);k=q&&q===side?k+1:q?1:0;side=q;run=Math.max(run,k)}
+ // signals count only when chance would give them less than 1 time in 100
+ const rate=Math.max(.0027,(off(b)+.5)/(b.length+1))*a.length;let p=1,term=Math.exp(-rate);for(let i=0;i<beyond;i++){p-=term;term*=rate/(i+1)}
+ const same=.5+Math.asin(Math.min(.99,r1))/Math.PI,longest=Math.max(9,Math.ceil(Math.log(.01/a.length)/Math.log(same))),wide=x=>x.some(v=>Math.abs(v-m)>4.5*s);
+ const shift=(mean(a)-m)/s,t=(mean(a)-m)/Math.sqrt(sd(a)**2/a.length+sd(b)**2/b.length);
+ return{m,w,ucl,lcl,beyond,many:beyond>1&&p<.01,run,long:run>=longest,far:wide(a)&&!wide(b)&&!notNormal(b),shift,t,tr:t/Math.sqrt(f),slow:f>2,na:a.length,nb:b.length,after:mean(a)}}
 
 // ---- turn mapped tables into records
 function records(tab,role,set){
@@ -290,16 +305,18 @@ function analyse(D,set,links={}){
   if(!D.data)no('stability','no measurements loaded');else if(!k)no('stability','not linked to a characteristic');else if(!xs.length)no('stability',`no measurements for “${char}”`);
   else if(isNaN(f.reviewed))no('stability','no review date');else if(pts.some(p=>isNaN(p.t)))no('stability','some readings have no date');
   else{st=stability(pts,f.reviewed);if(st.err)no('stability',st.err);else{
-   const moved=Math.abs(st.shift)>=.5&&Math.abs(st.t)>=3,x={title:moved?'The process moved after the last FMEA review':'Unusual readings since the last FMEA review',facts:[[`${st.shift>0?'+':'−'}${fmt(Math.abs(st.shift),1)}σ`,'average shift'],[st.beyond,`of ${st.na} beyond control limits`],[st.run,'longest run on one side']],ask:'What changed after the review: tool, material, setup, program or people? Does the FMEA cover it?',notes:moved?[]:['One or two signals can occur by chance in a long series. Look at the chart before acting.'],chart:{pts,st,cp,when:f.reviewed}};
-   if(moved)put('stability','bad',`average moved ${fmt(Math.abs(st.shift),1)}σ`,x);else if(st.beyond>1||st.run>=9||st.far)put('stability','check','some control chart signals',x);else ok('stability','no shift since review')}}
+   const big5=Math.abs(st.shift)>=.5,moved=big5&&Math.abs(st.tr)>=3,drift=!moved&&big5&&Math.abs(st.tr)>=2,x={title:moved?'The process moved after the last FMEA review':'Unusual readings since the last FMEA review',facts:[[`${st.shift>0?'+':'−'}${fmt(Math.abs(st.shift),1)}σ`,'average shift'],[st.beyond,`of ${st.na} beyond control limits`],[st.run,'longest run on one side']],ask:'What changed after the review: tool, material, setup, program or people? Does the FMEA cover it?',notes:moved?[]:[st.slow?'This process wanders slowly by itself, so a small move is harder to prove. Look at the chart before acting.':'This is a hint, not proof. Look at the chart before acting.'],chart:{pts,st,cp,when:f.reviewed}};
+   if(moved)put('stability','bad',`average moved ${fmt(Math.abs(st.shift),1)}σ`,x);else if(drift||st.many||st.long||st.far)put('stability','check',drift?'may have moved':'some control chart signals',x);else ok('stability','no shift since review')}}
   // occurrence
   const lim=cp&&(!isNaN(cp.lsl)||!isNaN(cp.usl));
   if(isNaN(f.o))no('occurrence','no occurrence rating');else if(!D.data)no('occurrence','no measurements loaded');else if(!k)no('occurrence','not linked to a characteristic');else if(!xs.length)no('occurrence',`no measurements for “${char}”`);
   else if(!lim)no('occurrence','no spec limits in the control plan');else if(xs.length<25)no('occurrence',`only ${xs.length} readings; needs 25`);else if(!(sd(xs)>0))no('occurrence','the readings do not vary');
   else{const c=capability(xs,cp.lsl,cp.usl),est=occFrom(c.ppm,set.ppm),best=occFrom(c.best,set.ppm);R.cap=c;R.est=est;
-   if(est-f.o>=set.gap){const skew=Math.abs(c.skew)>1,strong=best>f.o&&!(skew&&!c.out),notes=[];
+   if(c.how==='counted'&&!c.out){no('occurrence',`none of ${c.n} readings out of spec, but their shape is too unusual to estimate a rate`);delete R.est}
+   else if(est-f.o>=set.gap){const strong=best>f.o,notes=[];
     if(!strong)notes.push('The gap could still be sampling error or the shape of the data. Collect more readings before deciding.');
-    if(skew)notes.push('The readings are skewed, so the normal-distribution estimate may be off.');
+    if(c.how==='bent')notes.push('The readings are skewed, so the defect estimate uses a skewed curve. Ppk still assumes a normal one.');
+    if(c.how==='counted')notes.push('The readings do not follow a usual shape, so the defect rate is the share actually found out of spec.');
     if(st&&!st.err&&['bad','check'].includes(res.stability.st))notes.push('The process is not stable, so Ppk describes the past and may not predict the future.');
     put('occurrence',strong?'bad':'check',`rated ${f.o}, data suggests about ${est}`,{gapSize:est-f.o,title:`Rated ${f.o} for occurrence, but the data looks like ${est}`,facts:[[fmt(c.ppk),`Ppk (95%: ${fmt(c.lo)} to ${fmt(c.hi)})`],[fmt(c.cpk),'Cpk'],[big(c.ppm),'estimated ppm out of spec'],[c.out,`of ${c.n} readings out of spec`]],ask:`What evidence supported an occurrence rating of ${f.o}, and is it still true?`,notes,chart:{pts,cp,spec:true}})}
    else{ok('occurrence',f.o-est>=set.gap?`rated ${f.o}, data suggests about ${est}, so the rating is cautious`:`rated ${f.o}, data suggests about ${est}`);if(f.o-est>=set.gap)res.occurrence.word='No concern'}}

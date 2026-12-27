@@ -1,8 +1,8 @@
 # Worked examples
 
-These examples follow one simulated part, a machined housing with a pressed-in bearing. Each shows what the documents say, what the evidence says, and what to ask.
+Meet a made-up part: a machined housing with a bearing pressed into it. The paperwork looks fine. The data has other ideas.
 
-To try them yourself, open the tool and load these four files:
+To follow along, open the tool and load these four files:
 
 | File | What is in it |
 |---|---|
@@ -17,9 +17,9 @@ To try them yourself, open the tool and load these four files:
 
 ![Bore diameter readings close to the upper spec limit](../docs/images/occurrence.png)
 
-**The data says:** every reading passed, but the margin is thin. Ppk is 0.76, so about 12,000 parts per million could be out of spec. That is closer to an **8**.
+**The data says:** every reading passed, but only just. Ppk is 0.76, so about 12,000 parts per million could be out of spec. That is closer to an **8**.
 
-**Lesson:** "no rejects so far" is not the same as "rare".
+**What I take from it:** "no rejects so far" is not the same as "rare".
 
 ## 2. "We would catch it"
 
@@ -29,7 +29,7 @@ To try them yourself, open the tool and load these four files:
 
 **The gauge study says:** measurement error uses **43%** of the tolerance. The operators also disagree with each other more than with themselves, which points to the method or training.
 
-**Lesson:** a check is only as good as the gauge behind it.
+**What I take from it:** a check is only as good as the gauge behind it.
 
 ## 3. "Nothing has changed"
 
@@ -37,9 +37,9 @@ To try them yourself, open the tool and load these four files:
 
 ![Groove width readings shifting upward after the review date](../docs/images/stability.png)
 
-**The data says:** the average groove width rose by **1.0σ** after the review (shaded area). Every reading is still inside the control limits, so a quick look at the chart could miss it.
+**The data says:** the average groove width rose by **1.0σ** after the review (shaded area). Every reading is still inside the control limits, so you could walk past the chart and never notice.
 
-**Lesson:** a process can move without setting off an obvious alarm.
+**What I take from it:** a process can move without setting off an alarm.
 
 ## 4. "Surely that is in the control plan"
 
@@ -47,9 +47,9 @@ To try them yourself, open the tool and load these four files:
 
 ![Severity 9 failure with no control plan entry](../docs/images/coverage.png)
 
-**The control plan says:** nothing. There is no entry for it.
+**The control plan says:** nothing at all.
 
-**Lesson:** the most serious failure on the list was the one nobody was controlling.
+**What I take from it:** the scariest failure on the list was the one nobody was watching.
 
 ## 5. "The operator will know what to do"
 
@@ -57,7 +57,7 @@ To try them yourself, open the tool and load these four files:
 
 ![A control with no reaction plan](../docs/images/reaction-plan.png)
 
-**Lesson:** finding a bad part only helps if someone knows what happens next. This one is marked "worth checking", not a contradiction.
+**What I take from it:** finding a bad part only helps if someone knows what to do next. This one is marked "worth checking", not a contradiction.
 
 ## The full picture
 
@@ -65,4 +65,4 @@ The tool also shows what agreed and what it could not check.
 
 ![Table of all seven failure modes against the four checks](../docs/images/checks.png)
 
-"Not checked" means the evidence was missing. It does not mean everything is fine.
+"Not checked" means the evidence was missing. It does not mean all is well.

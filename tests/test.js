@@ -33,6 +33,10 @@ const zlib=require('zlib'),readPdf=u=>{const b=Buffer.from(u),t=b.toString('lati
  t.slice(at).split('\n').filter(l=>/ 00000 n/.test(l)).forEach((l,i)=>assert(t.slice(+l.slice(0,10)).startsWith(`${i+1} 0 obj`),'object offset '+(i+1)));
  let text='';for(const m of t.matchAll(/Length (\d+)>>stream\n/g)){const p=m.index+m[0].length,c=zlib.inflateSync(b.subarray(p,p+ +m[1])).toString('latin1');for(const h of c.matchAll(/<([0-9a-f]+)> Tj/g))text+=Buffer.from(h[1],'hex').toString('latin1')+'\n'}
  return{pages:+t.match(/Count (\d+)/)[1],text}};
+// Lopsided, clean readings must not be called out of spec; repeated readings must not count as new evidence
+{let s=7;const u=()=>(s=s*16807%2147483647)/2147483647,g=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u()),x=Array.from({length:300},()=>Math.exp(g()*.6)),c=E.capability(x,NaN,9);
+ assert.equal(c.how,'bent');assert(c.normalPpm<c.ppm);assert(E.capability(x.map(()=>g()),-9,9).how==='normal');
+ let v=0,bad=0;for(let k=0;k<200;k++){const p=Array.from({length:200},(_,i)=>({t:i*864e5,v:v=.9*v+g()})),q=E.stability(p,99*864e5);if(Math.abs(q.shift)>=.5&&Math.abs(q.tr)>=3)bad++}console.log('wandering but unchanged, called a shift:',bad,'of 200');assert(bad<40)}
 const pdfTests=(async()=>{
  const A=E.analyse(D,E.DEFAULTS),key=A.findings[0].key,opt={set:E.DEFAULTS,files:['a.csv'],date:'1 January 2026'};
  const p=readPdf(await makeReport({...opt,A,notes:{[key]:'Check the insert log'}}));for(const w of ['Check the insert log','Limits used','4','Contradiction','Page 1 of '+p.pages])assert(p.text.includes(w),w);

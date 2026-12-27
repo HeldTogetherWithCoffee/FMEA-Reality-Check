@@ -2,105 +2,99 @@
 
 **Your FMEA says a failure is rare. Does your process data agree?**
 
-A free, single-page tool for quality and manufacturing engineers. Give it your PFMEA, control plan and measurements, and it lists where they contradict each other.
+Most of us have sat in an FMEA review, argued over whether something is a 3 or a 4, and then not opened the file again until the next audit. Meanwhile the tool wears, the material changes and the gauge drifts.
 
-**[Try the live demo](https://HeldTogetherWithCoffee.github.io/FMEA-Reality-Check/)** (no sign-up; choose **See an example** to look around first)
+The proof is usually lying around: a control plan in one folder, measurements in another, a gauge study nobody has looked at since launch. This tool puts them next to your PFMEA and shows you where they disagree.
 
-![Occurrence ratings in the FMEA compared with what the data suggests. Bore oversize is rated 2 but the data suggests 8.](docs/images/overview.png)
+It is one web page. Free, no sign-up, and your files stay on your computer.
 
-*Black circle: the rating in the FMEA. Square: what the measurements suggest. Orange: they disagree.*
+**[Open the tool](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/)** and pick **See an example** if you just want to look around.
 
-## The problem
+[![A 38-second walk through the tool, from adding files to the PDF report](docs/images/demo.webp)](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/docs/demo.mp4)
 
-A PFMEA is a team's best judgement of what can go wrong. Then the process moves on: tools wear, materials change, gauges drift. The ratings often stay as they were.
+*Click for the full-size video (38 seconds, no sound).*
 
-The evidence usually exists, but it sits in separate files. This tool puts them side by side.
+## What it looks for
 
-```mermaid
-flowchart LR
-    A[PFMEA] --> T{Reality<br/>Check}
-    B[Control plan] --> T
-    C[Measurements] --> T
-    D[Gauge study] --> T
-    T --> R[Ranked list of<br/>contradictions]
-    R --> Q[Questions for<br/>your FMEA team]
-```
-
-## What it checks
-
-| Check | The question it asks | Files needed besides the PFMEA |
+| Check | In plain words | You need |
 |---|---|---|
-| **Occurrence** | Is the failure as rare as we rated it? | Control plan, measurements |
-| **Detection** | Can the gauge really catch it? | Gauge study |
-| **Coverage** | Is a serious failure missing from the control plan? | Control plan |
-| **Stability** | Has the process moved since the last FMEA review? | Measurements with dates |
+| **Occurrence** | You called it rare. Is it? | Control plan and measurements |
+| **Detection** | Can that gauge really catch it? | Gauge study |
+| **Coverage** | Did a serious failure never make it into the control plan? | Control plan |
+| **Stability** | Has the process moved since you last reviewed the FMEA? | Measurements with dates |
 
-## Example: a bore that looks fine
+## An example: the bore that looked fine
 
-The FMEA rates "bore oversize" as **2**, very rare. None of the 120 parts measured was out of spec, so nobody worried.
+The team rated "bore oversize" a **2**. They had measured 120 parts and not one was out of spec. Fair enough.
 
 ![Bore diameter chart with readings close to the upper spec limit, and a Ppk of 0.76](docs/images/occurrence.png)
 
-The readings run close to the upper limit, though. Ppk is 0.76, which points to roughly 12,000 bad parts per million. That is closer to an **8**. The tool does not change the rating. It asks the team what evidence supported the 2.
+But look how close the readings sit to the upper limit. Ppk is 0.76, which works out to roughly 12,000 bad parts per million. That is closer to an **8**.
 
-**[See all five worked examples with pictures](examples/README.md)**
+The tool will not change your rating. It asks what the 2 was based on, and leaves the answer to your team.
 
-## Use it on your own files
+![Occurrence ratings in the FMEA compared with what the data suggests](docs/images/overview.png)
 
-1. Open the [live demo](https://HeldTogetherWithCoffee.github.io/FMEA-Reality-Check/), or download `index.html` and double-click it.
-2. Choose **Check my files** and add your PFMEA (`.xlsx` or `.csv`). This is the only file you must add.
-3. Add your control plan, measurements and gauge study, one step at a time. Skip any you do not have.
-4. Check the limits against your company's rating tables.
-5. Read the results, add team notes, and choose **Download PDF report** for your FMEA meeting.
+*Black circle: your rating. Square: what the measurements suggest. Orange: they disagree.*
 
-![The first step after loading a PFMEA: seven failure modes read, with a preview of how the columns were understood](docs/images/step.png)
+[Four more examples, with pictures](examples/README.md)
 
-If a column was not recognised, the step asks you to pick it from a list.
+## Does it work on real data?
 
-### The PDF report
+I first tested this on data I had made up, and it did well. Then I tried it on real factory data and it cried wolf far too often. Real readings are lopsided, they wander, and they rarely look like the textbook bell curve.
 
-The report has the same look as the results page, with the charts, your notes, every check and the limits you used. **[Open a sample report](examples/sample-report.pdf)**
+So I fixed those parts and tested again, on sensors I had kept aside.
 
-![First page of the PDF report](docs/images/report.png)
+![False alarms before and after the fixes, and planted problems caught](docs/images/benchmark.png)
 
-Want to practise first? Use the [sample files](examples/).
+That is 16 public datasets in total: NIST reference data, a Minitab gauge study, piston rings, a chip factory and an ore plant. **[The benchmark](benchmark/README.md)** has every source, the things it still gets wrong, and the script to run it yourself.
 
-**Privacy:** your files are read inside the browser tab. They are not uploaded or saved. The page does load its font from Google Fonts; without internet it uses a system font and still works.
+## Try it on your own files
+
+1. [Open the tool](https://heldtogetherwithcoffee.github.io/FMEA-Reality-Check/), or download `index.html` and double-click it.
+2. Pick **Check my files** and add your PFMEA (`.xlsx` or `.csv`). It is the only file you must have.
+3. Add the control plan, measurements and gauge study if you have them. Skip what you don't.
+4. Swap in your company's rating table and limits.
+5. Read the results, jot down notes, and download the PDF for your next FMEA meeting.
+
+![The first step after loading a PFMEA, with a preview of how the columns were understood](docs/images/step.png)
+
+If it can't work out a column, it asks you to point to it.
+
+No files handy? Practise with [these](examples/). Or see [what the PDF looks like](examples/sample-report.pdf) first.
+
+**About privacy:** everything is read inside your browser tab. Nothing is uploaded or saved. The page does fetch its font from Google Fonts, and it still works without internet.
 
 ## How it decides
 
-- **Occurrence:** estimates the out-of-spec rate from Ppk and looks it up in a rating table you can edit. It says "contradiction" only if the optimistic end of the 95% interval still disagrees. Needs 25 readings.
-- **Detection:** runs a crossed Gage R&R (ANOVA) and compares it with a limit you can edit, 30% by default.
-- **Coverage:** looks for a control plan entry and a reaction plan.
-- **Stability:** sets control limits from readings before the last review, then tests the readings after it. Needs 20 before and 10 after.
+- **Occurrence.** Estimates how many parts fall outside the limits and looks that up in a rating table you can edit. Skewed readings get a skewed curve. If the readings fit no usual shape, it counts the bad ones and tells you so. It only says "contradiction" when even the optimistic end of the 95% range disagrees with you. Needs 25 readings.
+- **Detection.** Runs a crossed Gage R&R (ANOVA) against a limit you can edit, 30% to start with.
+- **Coverage.** Looks for a control plan entry and a reaction plan.
+- **Stability.** Compares readings after the last review with the ones before. If a process wanders by nature, it wants stronger proof. Needs 20 before and 10 after.
 
-Anything without enough evidence is shown as **Not checked**, never as a pass.
+If there isn't enough evidence, it says **Not checked**. It never treats silence as a pass.
 
-## Limits to know about
+## What it can't do
 
-- It is a screening aid. It does not set ratings, replace the FMEA team or certify compliance.
-- The default occurrence table is a common starting point, not a standard. Replace it with your company's table.
-- Occurrence estimates assume roughly normal data. Strongly skewed data gets a warning.
-- One measured characteristic does not represent every cause of a failure.
-- False alarms happen. In 2,000 simulated healthy processes, it wrongly reported 25 contradictions and marked 233 as worth checking.
-- It has been tested on simulated files, not yet on a wide range of company templates.
+- It doesn't set ratings, replace your team or certify anything.
+- The occurrence table it starts with is a common one, not a standard. Use your own.
+- One measured characteristic is not every cause of a failure.
+- It still gets things wrong. In 2,000 simulated healthy processes it wrongly called 36 a contradiction and marked 52 as worth checking.
+- I have not tried it on many real company PFMEA templates yet. If yours breaks it, I'd like to know.
 
-## Run the tests
+## What's next
 
-You need [Node.js](https://nodejs.org). There is nothing to install.
+The page now has tabs, because more quality tools are coming. The second one is greyed out until it is ready.
+
+## For the curious
 
 ```
 node tests/test.js
+node benchmark/run.js
 ```
 
-The tests cover capability, Gage R&R, dates, number formats, the sample results, the false alarm rate and the PDF report.
+You only need [Node.js](https://nodejs.org). The first command tests the calculations and the PDF. The second downloads the public datasets (about 60 MB) and runs the benchmark.
 
-## About
+Found a bug, or a PFMEA it can't read? Open an issue. Please take out anything confidential first.
 
-The example data is simulated and does not come from any company.
-
-Found a problem, or a PFMEA layout it cannot read? Please open an issue, and remove confidential data first.
-
-## Licence
-
-[MIT](LICENSE): free to use, change and share.
+The example files are simulated and don't come from any company. [MIT licence](LICENSE): use it, change it, share it.

@@ -1,0 +1,272 @@
+{
+ "half": "test",
+ "known": [
+  {
+   "set": "NIST Lew",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 15.0",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST Lottery",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 15.0",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST Mavro",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 13.1",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST Michelso",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 13.8",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST PiDigits",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 14.9",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST NumAcc1",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 15.0",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST NumAcc2",
+   "what": "mean and SD, correct digits",
+   "got": "14.0 / 14.6",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST NumAcc3",
+   "what": "mean and SD, correct digits",
+   "got": "15.0 / 9.5",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST NumAcc4",
+   "what": "mean and SD, correct digits",
+   "got": "14.0 / 8.3",
+   "want": "certified",
+   "ok": true
+  },
+  {
+   "set": "NIST furnace",
+   "what": "Ppk (NIST calls it CPK)",
+   "got": "1.273",
+   "want": "1.273",
+   "ok": true
+  },
+  {
+   "set": "NIST furnace",
+   "what": "95% interval",
+   "got": "1.128-1.419",
+   "want": "1.128-1.419",
+   "ok": true
+  },
+  {
+   "set": "NIST furnace",
+   "what": "out of spec, ppm",
+   "got": "91",
+   "want": "91",
+   "ok": true
+  },
+  {
+   "set": "Minitab gauge study",
+   "what": "gauge spread (SD)",
+   "got": "0.30237",
+   "want": "0.30237",
+   "ok": true
+  },
+  {
+   "set": "Minitab gauge study",
+   "what": "part spread (SD)",
+   "got": "1.04233",
+   "want": "1.04233",
+   "ok": true
+  },
+  {
+   "set": "Minitab gauge study",
+   "what": "% of study variation",
+   "got": "27.86",
+   "want": "27.86",
+   "ok": true
+  },
+  {
+   "set": "Minitab gauge study",
+   "what": "% of tolerance",
+   "got": "22.68",
+   "want": "22.68",
+   "ok": true
+  },
+  {
+   "set": "Minitab gauge study",
+   "what": "interaction p-value",
+   "got": "0.974",
+   "want": "0.974",
+   "ok": true
+  },
+  {
+   "set": "Minitab gauge study",
+   "what": "distinct categories",
+   "got": "4",
+   "want": "4",
+   "ok": true
+  },
+  {
+   "set": "NIST kilogram",
+   "what": "baseline SD",
+   "got": "0.03065",
+   "want": "0.03065",
+   "ok": true
+  },
+  {
+   "set": "NIST kilogram",
+   "what": "change after 1985",
+   "got": "bad: average moved 0.9σ",
+   "want": "process changed",
+   "ok": true
+  },
+  {
+   "set": "NIST kilogram",
+   "what": "1975-79 against 1980-84",
+   "got": "check: some control chart signals",
+   "want": "baseline, no change noted",
+   "ok": false
+  },
+  {
+   "set": "Piston rings",
+   "what": "phase 2 after phase 1",
+   "got": "bad: average moved 0.7σ",
+   "want": "later samples go out of control",
+   "ok": true
+  },
+  {
+   "set": "Piston rings",
+   "what": "phase 1 on its own",
+   "got": "ok: no shift since review",
+   "want": "in control",
+   "ok": true
+  },
+  {
+   "set": "Piston rings",
+   "what": "Cpk",
+   "got": "1.700",
+   "want": "1.663",
+   "ok": false
+  },
+  {
+   "set": "NIST steel pins",
+   "what": "machine 1, bad pins in 60",
+   "got": "0.5 estimated",
+   "want": "0 counted",
+   "ok": true
+  },
+  {
+   "set": "NIST steel pins",
+   "what": "machine 2, bad pins in 60",
+   "got": "8.8 estimated",
+   "want": "10 counted",
+   "ok": true
+  },
+  {
+   "set": "NIST steel pins",
+   "what": "machine 3, bad pins in 60",
+   "got": "9.0 estimated",
+   "want": "10 counted",
+   "ok": true
+  }
+ ],
+ "sensors": {
+  "secom": {
+   "sensors": 179,
+   "skewed": 0,
+   "honest": {
+    "n": 537,
+    "bad": 163,
+    "check": 34
+   },
+   "rosy": {
+    "n": 537,
+    "bad": 504,
+    "check": 33
+   },
+   "clean": {
+    "n": 179,
+    "bad": 9,
+    "check": 47
+   },
+   "rating": {
+    "n": 537,
+    "within1": 337
+   },
+   "still": {
+    "n": 179,
+    "bad": 0,
+    "check": 141
+   },
+   "moved": {
+    "n": 179,
+    "bad": 179,
+    "check": 0
+   },
+   "memory": {
+    "n": 179,
+    "bad": 4,
+    "check": 112
+   }
+  },
+  "mining": {
+   "sensors": 12,
+   "skewed": 0,
+   "honest": {
+    "n": 36,
+    "bad": 3,
+    "check": 0
+   },
+   "rosy": {
+    "n": 36,
+    "bad": 36,
+    "check": 0
+   },
+   "clean": {
+    "n": 12,
+    "bad": 0,
+    "check": 1
+   },
+   "rating": {
+    "n": 36,
+    "within1": 32
+   },
+   "still": {
+    "n": 12,
+    "bad": 0,
+    "check": 6
+   },
+   "moved": {
+    "n": 12,
+    "bad": 12,
+    "check": 0
+   },
+   "memory": {
+    "n": 12,
+    "bad": 3,
+    "check": 9
+   }
+  }
+ }
+}
