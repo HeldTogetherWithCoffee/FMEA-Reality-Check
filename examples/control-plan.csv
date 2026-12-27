@@ -1,0 +1,7 @@
+Process step,Characteristic,LSL,USL,Control method,Reaction plan
+OP10 Turn flange,Flange thickness,11.900,12.100,"Micrometer, 1 per hour","Hold parts since last good check, adjust offset"
+OP20 Finish bore,Bore diameter,25.000,25.021,"Bore gauge, 1 per hour","Hold parts since last good check, change insert"
+OP30 Cut seal groove,Groove width,3.950,4.050,"Groove caliper, 1 per hour","Stop, call setter, sort last hour"
+OP40 Tap thread,Pitch diameter,9.026,9.206,"Thread micrometer, 1 per hour","Hold parts, change tap"
+OP60 Grind face,Face roughness Ra,,1.60,"Roughness tester, 1 per shift","Dress wheel, recheck 5 parts"
+OP70 Press bearing,Press depth,17.950,18.050,"Depth gauge, 1 per hour",

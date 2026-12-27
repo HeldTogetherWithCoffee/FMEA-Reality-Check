@@ -1,0 +1,721 @@
+Date,Characteristic,Value
+2026-06-01,Flange thickness,12.016
+2026-06-02,Flange thickness,12.068
+2026-06-03,Flange thickness,11.995
+2026-06-04,Flange thickness,12.009
+2026-06-05,Flange thickness,11.995
+2026-06-06,Flange thickness,12.032
+2026-06-07,Flange thickness,11.984
+2026-06-08,Flange thickness,12.005
+2026-06-09,Flange thickness,11.978
+2026-06-10,Flange thickness,11.985
+2026-06-11,Flange thickness,12.006
+2026-06-12,Flange thickness,11.986
+2026-06-13,Flange thickness,11.998
+2026-06-14,Flange thickness,11.985
+2026-06-15,Flange thickness,11.999
+2026-06-16,Flange thickness,12.030
+2026-06-17,Flange thickness,12.002
+2026-06-18,Flange thickness,12.008
+2026-06-19,Flange thickness,11.982
+2026-06-20,Flange thickness,12.017
+2026-06-21,Flange thickness,12.017
+2026-06-22,Flange thickness,12.026
+2026-06-23,Flange thickness,11.974
+2026-06-24,Flange thickness,12.001
+2026-06-25,Flange thickness,12.027
+2026-06-26,Flange thickness,12.014
+2026-06-27,Flange thickness,12.011
+2026-06-28,Flange thickness,11.971
+2026-06-29,Flange thickness,12.007
+2026-06-30,Flange thickness,12.060
+2026-07-01,Flange thickness,12.003
+2026-07-02,Flange thickness,11.990
+2026-07-03,Flange thickness,12.000
+2026-07-04,Flange thickness,12.025
+2026-07-05,Flange thickness,12.000
+2026-07-06,Flange thickness,11.998
+2026-07-07,Flange thickness,12.010
+2026-07-08,Flange thickness,11.979
+2026-07-09,Flange thickness,11.978
+2026-07-10,Flange thickness,12.032
+2026-07-11,Flange thickness,11.982
+2026-07-12,Flange thickness,12.010
+2026-07-13,Flange thickness,11.979
+2026-07-14,Flange thickness,11.959
+2026-07-15,Flange thickness,12.017
+2026-07-16,Flange thickness,11.989
+2026-07-17,Flange thickness,11.978
+2026-07-18,Flange thickness,12.005
+2026-07-19,Flange thickness,11.992
+2026-07-20,Flange thickness,12.003
+2026-07-21,Flange thickness,12.028
+2026-07-22,Flange thickness,12.033
+2026-07-23,Flange thickness,12.005
+2026-07-24,Flange thickness,12.000
+2026-07-25,Flange thickness,11.972
+2026-07-26,Flange thickness,12.063
+2026-07-27,Flange thickness,12.017
+2026-07-28,Flange thickness,12.018
+2026-07-29,Flange thickness,12.011
+2026-07-30,Flange thickness,12.012
+2026-07-31,Flange thickness,11.993
+2026-08-01,Flange thickness,12.031
+2026-08-02,Flange thickness,11.978
+2026-08-03,Flange thickness,11.981
+2026-08-04,Flange thickness,12.000
+2026-08-05,Flange thickness,12.005
+2026-08-06,Flange thickness,11.991
+2026-08-07,Flange thickness,11.977
+2026-08-08,Flange thickness,12.010
+2026-08-09,Flange thickness,12.039
+2026-08-10,Flange thickness,11.983
+2026-08-11,Flange thickness,12.016
+2026-08-12,Flange thickness,12.026
+2026-08-13,Flange thickness,11.995
+2026-08-14,Flange thickness,12.024
+2026-08-15,Flange thickness,12.002
+2026-08-16,Flange thickness,12.021
+2026-08-17,Flange thickness,12.015
+2026-08-18,Flange thickness,11.980
+2026-08-19,Flange thickness,11.938
+2026-08-20,Flange thickness,12.017
+2026-08-21,Flange thickness,11.998
+2026-08-22,Flange thickness,12.013
+2026-08-23,Flange thickness,11.972
+2026-08-24,Flange thickness,11.993
+2026-08-25,Flange thickness,11.987
+2026-08-26,Flange thickness,11.975
+2026-08-27,Flange thickness,12.008
+2026-08-28,Flange thickness,11.991
+2026-08-29,Flange thickness,11.998
+2026-08-30,Flange thickness,11.967
+2026-08-31,Flange thickness,11.988
+2026-09-01,Flange thickness,12.003
+2026-09-02,Flange thickness,11.989
+2026-09-03,Flange thickness,12.009
+2026-09-04,Flange thickness,12.013
+2026-09-05,Flange thickness,11.979
+2026-09-06,Flange thickness,11.998
+2026-09-07,Flange thickness,11.939
+2026-09-08,Flange thickness,11.927
+2026-09-09,Flange thickness,11.977
+2026-09-10,Flange thickness,12.063
+2026-09-11,Flange thickness,12.025
+2026-09-12,Flange thickness,11.984
+2026-09-13,Flange thickness,11.989
+2026-09-14,Flange thickness,11.996
+2026-09-15,Flange thickness,12.002
+2026-09-16,Flange thickness,11.969
+2026-09-17,Flange thickness,11.998
+2026-09-18,Flange thickness,11.996
+2026-09-19,Flange thickness,11.996
+2026-09-20,Flange thickness,12.006
+2026-09-21,Flange thickness,12.010
+2026-09-22,Flange thickness,11.979
+2026-09-23,Flange thickness,11.989
+2026-09-24,Flange thickness,11.996
+2026-09-25,Flange thickness,11.986
+2026-09-26,Flange thickness,12.031
+2026-09-27,Flange thickness,11.990
+2026-09-28,Flange thickness,11.985
+2026-06-01,Bore diameter,25.0132
+2026-06-02,Bore diameter,25.0208
+2026-06-03,Bore diameter,25.0090
+2026-06-04,Bore diameter,25.0168
+2026-06-05,Bore diameter,25.0131
+2026-06-06,Bore diameter,25.0135
+2026-06-07,Bore diameter,25.0177
+2026-06-08,Bore diameter,25.0149
+2026-06-09,Bore diameter,25.0149
+2026-06-10,Bore diameter,25.0057
+2026-06-11,Bore diameter,25.0110
+2026-06-12,Bore diameter,25.0133
+2026-06-13,Bore diameter,25.0195
+2026-06-14,Bore diameter,25.0147
+2026-06-15,Bore diameter,25.0151
+2026-06-16,Bore diameter,25.0152
+2026-06-17,Bore diameter,25.0085
+2026-06-18,Bore diameter,25.0157
+2026-06-19,Bore diameter,25.0157
+2026-06-20,Bore diameter,25.0143
+2026-06-21,Bore diameter,25.0128
+2026-06-22,Bore diameter,25.0157
+2026-06-23,Bore diameter,25.0132
+2026-06-24,Bore diameter,25.0106
+2026-06-25,Bore diameter,25.0091
+2026-06-26,Bore diameter,25.0137
+2026-06-27,Bore diameter,25.0165
+2026-06-28,Bore diameter,25.0159
+2026-06-29,Bore diameter,25.0140
+2026-06-30,Bore diameter,25.0140
+2026-07-01,Bore diameter,25.0150
+2026-07-02,Bore diameter,25.0107
+2026-07-03,Bore diameter,25.0103
+2026-07-04,Bore diameter,25.0126
+2026-07-05,Bore diameter,25.0134
+2026-07-06,Bore diameter,25.0150
+2026-07-07,Bore diameter,25.0130
+2026-07-08,Bore diameter,25.0157
+2026-07-09,Bore diameter,25.0121
+2026-07-10,Bore diameter,25.0073
+2026-07-11,Bore diameter,25.0128
+2026-07-12,Bore diameter,25.0092
+2026-07-13,Bore diameter,25.0115
+2026-07-14,Bore diameter,25.0169
+2026-07-15,Bore diameter,25.0137
+2026-07-16,Bore diameter,25.0145
+2026-07-17,Bore diameter,25.0130
+2026-07-18,Bore diameter,25.0087
+2026-07-19,Bore diameter,25.0146
+2026-07-20,Bore diameter,25.0109
+2026-07-21,Bore diameter,25.0129
+2026-07-22,Bore diameter,25.0161
+2026-07-23,Bore diameter,25.0179
+2026-07-24,Bore diameter,25.0126
+2026-07-25,Bore diameter,25.0112
+2026-07-26,Bore diameter,25.0062
+2026-07-27,Bore diameter,25.0188
+2026-07-28,Bore diameter,25.0130
+2026-07-29,Bore diameter,25.0132
+2026-07-30,Bore diameter,25.0158
+2026-07-31,Bore diameter,25.0048
+2026-08-01,Bore diameter,25.0155
+2026-08-02,Bore diameter,25.0170
+2026-08-03,Bore diameter,25.0127
+2026-08-04,Bore diameter,25.0141
+2026-08-05,Bore diameter,25.0079
+2026-08-06,Bore diameter,25.0121
+2026-08-07,Bore diameter,25.0109
+2026-08-08,Bore diameter,25.0113
+2026-08-09,Bore diameter,25.0096
+2026-08-10,Bore diameter,25.0147
+2026-08-11,Bore diameter,25.0120
+2026-08-12,Bore diameter,25.0179
+2026-08-13,Bore diameter,25.0139
+2026-08-14,Bore diameter,25.0094
+2026-08-15,Bore diameter,25.0171
+2026-08-16,Bore diameter,25.0149
+2026-08-17,Bore diameter,25.0100
+2026-08-18,Bore diameter,25.0102
+2026-08-19,Bore diameter,25.0204
+2026-08-20,Bore diameter,25.0205
+2026-08-21,Bore diameter,25.0183
+2026-08-22,Bore diameter,25.0165
+2026-08-23,Bore diameter,25.0169
+2026-08-24,Bore diameter,25.0091
+2026-08-25,Bore diameter,25.0171
+2026-08-26,Bore diameter,25.0158
+2026-08-27,Bore diameter,25.0126
+2026-08-28,Bore diameter,25.0119
+2026-08-29,Bore diameter,25.0155
+2026-08-30,Bore diameter,25.0143
+2026-08-31,Bore diameter,25.0140
+2026-09-01,Bore diameter,25.0120
+2026-09-02,Bore diameter,25.0157
+2026-09-03,Bore diameter,25.0124
+2026-09-04,Bore diameter,25.0129
+2026-09-05,Bore diameter,25.0077
+2026-09-06,Bore diameter,25.0144
+2026-09-07,Bore diameter,25.0171
+2026-09-08,Bore diameter,25.0140
+2026-09-09,Bore diameter,25.0157
+2026-09-10,Bore diameter,25.0114
+2026-09-11,Bore diameter,25.0138
+2026-09-12,Bore diameter,25.0096
+2026-09-13,Bore diameter,25.0153
+2026-09-14,Bore diameter,25.0105
+2026-09-15,Bore diameter,25.0135
+2026-09-16,Bore diameter,25.0137
+2026-09-17,Bore diameter,25.0107
+2026-09-18,Bore diameter,25.0151
+2026-09-19,Bore diameter,25.0138
+2026-09-20,Bore diameter,25.0048
+2026-09-21,Bore diameter,25.0183
+2026-09-22,Bore diameter,25.0078
+2026-09-23,Bore diameter,25.0122
+2026-09-24,Bore diameter,25.0194
+2026-09-25,Bore diameter,25.0107
+2026-09-26,Bore diameter,25.0065
+2026-09-27,Bore diameter,25.0172
+2026-09-28,Bore diameter,25.0174
+2026-06-01,Groove width,3.9857
+2026-06-02,Groove width,3.9975
+2026-06-03,Groove width,4.0076
+2026-06-04,Groove width,3.9883
+2026-06-05,Groove width,3.9827
+2026-06-06,Groove width,3.9952
+2026-06-07,Groove width,3.9854
+2026-06-08,Groove width,3.9898
+2026-06-09,Groove width,4.0115
+2026-06-10,Groove width,3.9888
+2026-06-11,Groove width,3.9897
+2026-06-12,Groove width,3.9829
+2026-06-13,Groove width,3.9939
+2026-06-14,Groove width,4.0046
+2026-06-15,Groove width,4.0189
+2026-06-16,Groove width,3.9950
+2026-06-17,Groove width,4.0052
+2026-06-18,Groove width,3.9764
+2026-06-19,Groove width,4.0001
+2026-06-20,Groove width,4.0078
+2026-06-21,Groove width,3.9940
+2026-06-22,Groove width,3.9876
+2026-06-23,Groove width,3.9862
+2026-06-24,Groove width,3.9922
+2026-06-25,Groove width,3.9998
+2026-06-26,Groove width,4.0060
+2026-06-27,Groove width,3.9968
+2026-06-28,Groove width,4.0002
+2026-06-29,Groove width,3.9982
+2026-06-30,Groove width,3.9835
+2026-07-01,Groove width,3.9946
+2026-07-02,Groove width,4.0058
+2026-07-03,Groove width,4.0006
+2026-07-04,Groove width,3.9902
+2026-07-05,Groove width,4.0072
+2026-07-06,Groove width,3.9849
+2026-07-07,Groove width,4.0050
+2026-07-08,Groove width,3.9939
+2026-07-09,Groove width,3.9778
+2026-07-10,Groove width,3.9867
+2026-07-11,Groove width,3.9912
+2026-07-12,Groove width,4.0065
+2026-07-13,Groove width,3.9986
+2026-07-14,Groove width,4.0010
+2026-07-15,Groove width,3.9844
+2026-07-16,Groove width,3.9842
+2026-07-17,Groove width,3.9981
+2026-07-18,Groove width,3.9816
+2026-07-19,Groove width,3.9844
+2026-07-20,Groove width,3.9838
+2026-07-21,Groove width,4.0013
+2026-07-22,Groove width,3.9822
+2026-07-23,Groove width,4.0105
+2026-07-24,Groove width,3.9736
+2026-07-25,Groove width,3.9836
+2026-07-26,Groove width,3.9844
+2026-07-27,Groove width,4.0038
+2026-07-28,Groove width,4.0065
+2026-07-29,Groove width,3.9956
+2026-07-30,Groove width,3.9936
+2026-07-31,Groove width,3.9872
+2026-08-01,Groove width,4.0032
+2026-08-02,Groove width,3.9991
+2026-08-03,Groove width,4.0086
+2026-08-04,Groove width,3.9752
+2026-08-05,Groove width,3.9998
+2026-08-06,Groove width,4.0044
+2026-08-07,Groove width,4.0074
+2026-08-08,Groove width,4.0041
+2026-08-09,Groove width,3.9712
+2026-08-10,Groove width,3.9930
+2026-08-11,Groove width,3.9953
+2026-08-12,Groove width,3.9956
+2026-08-13,Groove width,3.9884
+2026-08-14,Groove width,3.9758
+2026-08-15,Groove width,4.0029
+2026-08-16,Groove width,3.9966
+2026-08-17,Groove width,3.9910
+2026-08-18,Groove width,3.9926
+2026-08-19,Groove width,4.0091
+2026-08-20,Groove width,4.0052
+2026-08-21,Groove width,4.0013
+2026-08-22,Groove width,4.0226
+2026-08-23,Groove width,4.0100
+2026-08-24,Groove width,4.0148
+2026-08-25,Groove width,4.0095
+2026-08-26,Groove width,4.0045
+2026-08-27,Groove width,4.0023
+2026-08-28,Groove width,3.9890
+2026-08-29,Groove width,4.0016
+2026-08-30,Groove width,4.0093
+2026-08-31,Groove width,4.0073
+2026-09-01,Groove width,4.0168
+2026-09-02,Groove width,4.0052
+2026-09-03,Groove width,4.0227
+2026-09-04,Groove width,4.0138
+2026-09-05,Groove width,3.9797
+2026-09-06,Groove width,4.0186
+2026-09-07,Groove width,4.0129
+2026-09-08,Groove width,3.9865
+2026-09-09,Groove width,3.9976
+2026-09-10,Groove width,3.9972
+2026-09-11,Groove width,4.0149
+2026-09-12,Groove width,4.0226
+2026-09-13,Groove width,4.0052
+2026-09-14,Groove width,4.0195
+2026-09-15,Groove width,4.0230
+2026-09-16,Groove width,4.0163
+2026-09-17,Groove width,3.9923
+2026-09-18,Groove width,3.9912
+2026-09-19,Groove width,4.0175
+2026-09-20,Groove width,4.0114
+2026-09-21,Groove width,4.0140
+2026-09-22,Groove width,4.0126
+2026-09-23,Groove width,4.0149
+2026-09-24,Groove width,3.9937
+2026-09-25,Groove width,4.0031
+2026-09-26,Groove width,4.0161
+2026-09-27,Groove width,3.9969
+2026-09-28,Groove width,3.9864
+2026-06-01,Pitch diameter,9.140
+2026-06-02,Pitch diameter,9.118
+2026-06-03,Pitch diameter,9.107
+2026-06-04,Pitch diameter,9.092
+2026-06-05,Pitch diameter,9.101
+2026-06-06,Pitch diameter,9.120
+2026-06-07,Pitch diameter,9.098
+2026-06-08,Pitch diameter,9.143
+2026-06-09,Pitch diameter,9.147
+2026-06-10,Pitch diameter,9.119
+2026-06-11,Pitch diameter,9.136
+2026-06-12,Pitch diameter,9.073
+2026-06-13,Pitch diameter,9.114
+2026-06-14,Pitch diameter,9.146
+2026-06-15,Pitch diameter,9.111
+2026-06-16,Pitch diameter,9.100
+2026-06-17,Pitch diameter,9.092
+2026-06-18,Pitch diameter,9.118
+2026-06-19,Pitch diameter,9.136
+2026-06-20,Pitch diameter,9.118
+2026-06-21,Pitch diameter,9.093
+2026-06-22,Pitch diameter,9.124
+2026-06-23,Pitch diameter,9.120
+2026-06-24,Pitch diameter,9.133
+2026-06-25,Pitch diameter,9.139
+2026-06-26,Pitch diameter,9.060
+2026-06-27,Pitch diameter,9.155
+2026-06-28,Pitch diameter,9.099
+2026-06-29,Pitch diameter,9.080
+2026-06-30,Pitch diameter,9.095
+2026-07-01,Pitch diameter,9.097
+2026-07-02,Pitch diameter,9.148
+2026-07-03,Pitch diameter,9.113
+2026-07-04,Pitch diameter,9.132
+2026-07-05,Pitch diameter,9.132
+2026-07-06,Pitch diameter,9.129
+2026-07-07,Pitch diameter,9.094
+2026-07-08,Pitch diameter,9.120
+2026-07-09,Pitch diameter,9.094
+2026-07-10,Pitch diameter,9.120
+2026-07-11,Pitch diameter,9.103
+2026-07-12,Pitch diameter,9.116
+2026-07-13,Pitch diameter,9.110
+2026-07-14,Pitch diameter,9.094
+2026-07-15,Pitch diameter,9.142
+2026-07-16,Pitch diameter,9.132
+2026-07-17,Pitch diameter,9.128
+2026-07-18,Pitch diameter,9.130
+2026-07-19,Pitch diameter,9.107
+2026-07-20,Pitch diameter,9.084
+2026-07-21,Pitch diameter,9.120
+2026-07-22,Pitch diameter,9.101
+2026-07-23,Pitch diameter,9.124
+2026-07-24,Pitch diameter,9.111
+2026-07-25,Pitch diameter,9.047
+2026-07-26,Pitch diameter,9.101
+2026-07-27,Pitch diameter,9.123
+2026-07-28,Pitch diameter,9.109
+2026-07-29,Pitch diameter,9.120
+2026-07-30,Pitch diameter,9.116
+2026-07-31,Pitch diameter,9.135
+2026-08-01,Pitch diameter,9.050
+2026-08-02,Pitch diameter,9.118
+2026-08-03,Pitch diameter,9.137
+2026-08-04,Pitch diameter,9.123
+2026-08-05,Pitch diameter,9.098
+2026-08-06,Pitch diameter,9.107
+2026-08-07,Pitch diameter,9.091
+2026-08-08,Pitch diameter,9.167
+2026-08-09,Pitch diameter,9.102
+2026-08-10,Pitch diameter,9.111
+2026-08-11,Pitch diameter,9.089
+2026-08-12,Pitch diameter,9.128
+2026-08-13,Pitch diameter,9.116
+2026-08-14,Pitch diameter,9.108
+2026-08-15,Pitch diameter,9.116
+2026-08-16,Pitch diameter,9.101
+2026-08-17,Pitch diameter,9.114
+2026-08-18,Pitch diameter,9.140
+2026-08-19,Pitch diameter,9.124
+2026-08-20,Pitch diameter,9.105
+2026-08-21,Pitch diameter,9.100
+2026-08-22,Pitch diameter,9.120
+2026-08-23,Pitch diameter,9.131
+2026-08-24,Pitch diameter,9.082
+2026-08-25,Pitch diameter,9.133
+2026-08-26,Pitch diameter,9.113
+2026-08-27,Pitch diameter,9.156
+2026-08-28,Pitch diameter,9.137
+2026-08-29,Pitch diameter,9.070
+2026-08-30,Pitch diameter,9.101
+2026-08-31,Pitch diameter,9.092
+2026-09-01,Pitch diameter,9.134
+2026-09-02,Pitch diameter,9.145
+2026-09-03,Pitch diameter,9.139
+2026-09-04,Pitch diameter,9.119
+2026-09-05,Pitch diameter,9.093
+2026-09-06,Pitch diameter,9.123
+2026-09-07,Pitch diameter,9.112
+2026-09-08,Pitch diameter,9.127
+2026-09-09,Pitch diameter,9.129
+2026-09-10,Pitch diameter,9.100
+2026-09-11,Pitch diameter,9.113
+2026-09-12,Pitch diameter,9.119
+2026-09-13,Pitch diameter,9.109
+2026-09-14,Pitch diameter,9.144
+2026-09-15,Pitch diameter,9.156
+2026-09-16,Pitch diameter,9.095
+2026-09-17,Pitch diameter,9.116
+2026-09-18,Pitch diameter,9.119
+2026-09-19,Pitch diameter,9.113
+2026-09-20,Pitch diameter,9.149
+2026-09-21,Pitch diameter,9.090
+2026-09-22,Pitch diameter,9.122
+2026-09-23,Pitch diameter,9.155
+2026-09-24,Pitch diameter,9.133
+2026-09-25,Pitch diameter,9.131
+2026-09-26,Pitch diameter,9.106
+2026-09-27,Pitch diameter,9.141
+2026-09-28,Pitch diameter,9.100
+2026-06-01,Face roughness Ra,1.14
+2026-06-02,Face roughness Ra,1.08
+2026-06-03,Face roughness Ra,1.04
+2026-06-04,Face roughness Ra,1.06
+2026-06-05,Face roughness Ra,1.27
+2026-06-06,Face roughness Ra,1.02
+2026-06-07,Face roughness Ra,1.24
+2026-06-08,Face roughness Ra,1.00
+2026-06-09,Face roughness Ra,1.30
+2026-06-10,Face roughness Ra,1.13
+2026-06-11,Face roughness Ra,1.21
+2026-06-12,Face roughness Ra,1.14
+2026-06-13,Face roughness Ra,1.13
+2026-06-14,Face roughness Ra,0.94
+2026-06-15,Face roughness Ra,0.99
+2026-06-16,Face roughness Ra,1.11
+2026-06-17,Face roughness Ra,1.10
+2026-06-18,Face roughness Ra,1.20
+2026-06-19,Face roughness Ra,0.79
+2026-06-20,Face roughness Ra,1.12
+2026-06-21,Face roughness Ra,1.00
+2026-06-22,Face roughness Ra,1.06
+2026-06-23,Face roughness Ra,1.15
+2026-06-24,Face roughness Ra,1.25
+2026-06-25,Face roughness Ra,0.83
+2026-06-26,Face roughness Ra,1.17
+2026-06-27,Face roughness Ra,1.07
+2026-06-28,Face roughness Ra,1.15
+2026-06-29,Face roughness Ra,1.22
+2026-06-30,Face roughness Ra,1.07
+2026-07-01,Face roughness Ra,0.93
+2026-07-02,Face roughness Ra,1.01
+2026-07-03,Face roughness Ra,1.00
+2026-07-04,Face roughness Ra,1.16
+2026-07-05,Face roughness Ra,1.30
+2026-07-06,Face roughness Ra,1.03
+2026-07-07,Face roughness Ra,1.13
+2026-07-08,Face roughness Ra,0.90
+2026-07-09,Face roughness Ra,1.19
+2026-07-10,Face roughness Ra,1.30
+2026-07-11,Face roughness Ra,0.93
+2026-07-12,Face roughness Ra,0.98
+2026-07-13,Face roughness Ra,1.20
+2026-07-14,Face roughness Ra,1.13
+2026-07-15,Face roughness Ra,1.15
+2026-07-16,Face roughness Ra,1.16
+2026-07-17,Face roughness Ra,0.84
+2026-07-18,Face roughness Ra,1.46
+2026-07-19,Face roughness Ra,0.92
+2026-07-20,Face roughness Ra,0.86
+2026-07-21,Face roughness Ra,1.41
+2026-07-22,Face roughness Ra,1.32
+2026-07-23,Face roughness Ra,1.18
+2026-07-24,Face roughness Ra,1.14
+2026-07-25,Face roughness Ra,1.39
+2026-07-26,Face roughness Ra,1.08
+2026-07-27,Face roughness Ra,1.10
+2026-07-28,Face roughness Ra,1.37
+2026-07-29,Face roughness Ra,1.02
+2026-07-30,Face roughness Ra,1.13
+2026-07-31,Face roughness Ra,1.09
+2026-08-01,Face roughness Ra,1.15
+2026-08-02,Face roughness Ra,1.04
+2026-08-03,Face roughness Ra,1.19
+2026-08-04,Face roughness Ra,0.90
+2026-08-05,Face roughness Ra,1.18
+2026-08-06,Face roughness Ra,1.16
+2026-08-07,Face roughness Ra,1.24
+2026-08-08,Face roughness Ra,1.21
+2026-08-09,Face roughness Ra,1.06
+2026-08-10,Face roughness Ra,1.16
+2026-08-11,Face roughness Ra,0.96
+2026-08-12,Face roughness Ra,0.93
+2026-08-13,Face roughness Ra,1.17
+2026-08-14,Face roughness Ra,0.95
+2026-08-15,Face roughness Ra,0.93
+2026-08-16,Face roughness Ra,1.13
+2026-08-17,Face roughness Ra,1.01
+2026-08-18,Face roughness Ra,1.00
+2026-08-19,Face roughness Ra,1.17
+2026-08-20,Face roughness Ra,1.03
+2026-08-21,Face roughness Ra,1.32
+2026-08-22,Face roughness Ra,1.15
+2026-08-23,Face roughness Ra,1.07
+2026-08-24,Face roughness Ra,1.05
+2026-08-25,Face roughness Ra,1.18
+2026-08-26,Face roughness Ra,1.02
+2026-08-27,Face roughness Ra,0.88
+2026-08-28,Face roughness Ra,1.07
+2026-08-29,Face roughness Ra,1.12
+2026-08-30,Face roughness Ra,1.17
+2026-08-31,Face roughness Ra,1.09
+2026-09-01,Face roughness Ra,0.89
+2026-09-02,Face roughness Ra,1.09
+2026-09-03,Face roughness Ra,1.01
+2026-09-04,Face roughness Ra,1.09
+2026-09-05,Face roughness Ra,1.15
+2026-09-06,Face roughness Ra,1.36
+2026-09-07,Face roughness Ra,1.24
+2026-09-08,Face roughness Ra,1.21
+2026-09-09,Face roughness Ra,1.28
+2026-09-10,Face roughness Ra,0.85
+2026-09-11,Face roughness Ra,1.00
+2026-09-12,Face roughness Ra,1.22
+2026-09-13,Face roughness Ra,1.29
+2026-09-14,Face roughness Ra,1.18
+2026-09-15,Face roughness Ra,0.93
+2026-09-16,Face roughness Ra,1.35
+2026-09-17,Face roughness Ra,1.24
+2026-09-18,Face roughness Ra,1.12
+2026-09-19,Face roughness Ra,1.15
+2026-09-20,Face roughness Ra,1.13
+2026-09-21,Face roughness Ra,1.13
+2026-09-22,Face roughness Ra,0.92
+2026-09-23,Face roughness Ra,1.24
+2026-09-24,Face roughness Ra,1.13
+2026-09-25,Face roughness Ra,0.96
+2026-09-26,Face roughness Ra,1.20
+2026-09-27,Face roughness Ra,1.10
+2026-09-28,Face roughness Ra,1.08
+2026-06-01,Press depth,18.007
+2026-06-02,Press depth,17.983
+2026-06-03,Press depth,17.988
+2026-06-04,Press depth,17.997
+2026-06-05,Press depth,18.004
+2026-06-06,Press depth,17.991
+2026-06-07,Press depth,17.998
+2026-06-08,Press depth,17.991
+2026-06-09,Press depth,18.007
+2026-06-10,Press depth,18.012
+2026-06-11,Press depth,17.994
+2026-06-12,Press depth,18.002
+2026-06-13,Press depth,17.987
+2026-06-14,Press depth,17.986
+2026-06-15,Press depth,17.990
+2026-06-16,Press depth,18.004
+2026-06-17,Press depth,17.988
+2026-06-18,Press depth,17.992
+2026-06-19,Press depth,17.985
+2026-06-20,Press depth,18.035
+2026-06-21,Press depth,18.003
+2026-06-22,Press depth,17.988
+2026-06-23,Press depth,18.013
+2026-06-24,Press depth,18.009
+2026-06-25,Press depth,18.009
+2026-06-26,Press depth,18.009
+2026-06-27,Press depth,18.005
+2026-06-28,Press depth,17.991
+2026-06-29,Press depth,18.004
+2026-06-30,Press depth,18.015
+2026-07-01,Press depth,18.003
+2026-07-02,Press depth,18.006
+2026-07-03,Press depth,17.997
+2026-07-04,Press depth,17.991
+2026-07-05,Press depth,18.000
+2026-07-06,Press depth,18.004
+2026-07-07,Press depth,17.982
+2026-07-08,Press depth,18.008
+2026-07-09,Press depth,18.005
+2026-07-10,Press depth,17.993
+2026-07-11,Press depth,18.026
+2026-07-12,Press depth,18.019
+2026-07-13,Press depth,17.993
+2026-07-14,Press depth,18.007
+2026-07-15,Press depth,18.010
+2026-07-16,Press depth,18.008
+2026-07-17,Press depth,18.017
+2026-07-18,Press depth,17.993
+2026-07-19,Press depth,18.013
+2026-07-20,Press depth,17.999
+2026-07-21,Press depth,18.010
+2026-07-22,Press depth,18.024
+2026-07-23,Press depth,18.014
+2026-07-24,Press depth,17.988
+2026-07-25,Press depth,18.007
+2026-07-26,Press depth,18.006
+2026-07-27,Press depth,17.975
+2026-07-28,Press depth,18.006
+2026-07-29,Press depth,17.987
+2026-07-30,Press depth,17.993
+2026-07-31,Press depth,17.997
+2026-08-01,Press depth,17.991
+2026-08-02,Press depth,17.983
+2026-08-03,Press depth,18.016
+2026-08-04,Press depth,17.998
+2026-08-05,Press depth,17.988
+2026-08-06,Press depth,18.001
+2026-08-07,Press depth,18.012
+2026-08-08,Press depth,17.995
+2026-08-09,Press depth,17.999
+2026-08-10,Press depth,17.997
+2026-08-11,Press depth,18.006
+2026-08-12,Press depth,17.992
+2026-08-13,Press depth,18.001
+2026-08-14,Press depth,17.995
+2026-08-15,Press depth,17.992
+2026-08-16,Press depth,17.992
+2026-08-17,Press depth,17.982
+2026-08-18,Press depth,17.979
+2026-08-19,Press depth,18.005
+2026-08-20,Press depth,18.005
+2026-08-21,Press depth,18.014
+2026-08-22,Press depth,17.989
+2026-08-23,Press depth,17.992
+2026-08-24,Press depth,18.005
+2026-08-25,Press depth,17.997
+2026-08-26,Press depth,17.989
+2026-08-27,Press depth,17.998
+2026-08-28,Press depth,18.003
+2026-08-29,Press depth,17.999
+2026-08-30,Press depth,18.014
+2026-08-31,Press depth,18.005
+2026-09-01,Press depth,17.988
+2026-09-02,Press depth,18.005
+2026-09-03,Press depth,17.994
+2026-09-04,Press depth,17.996
+2026-09-05,Press depth,17.992
+2026-09-06,Press depth,17.995
+2026-09-07,Press depth,17.993
+2026-09-08,Press depth,17.994
+2026-09-09,Press depth,17.963
+2026-09-10,Press depth,18.009
+2026-09-11,Press depth,17.997
+2026-09-12,Press depth,18.016
+2026-09-13,Press depth,17.988
+2026-09-14,Press depth,18.002
+2026-09-15,Press depth,18.006
+2026-09-16,Press depth,17.999
+2026-09-17,Press depth,17.986
+2026-09-18,Press depth,17.985
+2026-09-19,Press depth,18.003
+2026-09-20,Press depth,17.994
+2026-09-21,Press depth,18.019
+2026-09-22,Press depth,17.986
+2026-09-23,Press depth,17.992
+2026-09-24,Press depth,18.003
+2026-09-25,Press depth,18.007
+2026-09-26,Press depth,18.016
+2026-09-27,Press depth,17.990
+2026-09-28,Press depth,17.994

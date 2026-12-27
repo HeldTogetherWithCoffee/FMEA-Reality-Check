@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FMEA Reality Check</title>
+<meta name="description" content="A free quality engineering tool that compares a PFMEA with real process data. Load a PFMEA, control plan, measurements and gauge study as Excel or CSV, and it lists where ratings and evidence disagree, with control charts, capability and Gage R&R. Opens on a simulated machining example.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f8f1e1;--deep:#efe4cb;--panel:#fffdf8;--ink:#231f1a;--soft:#665e51;--line:#dccfb4;--hot:#ff5a1f;--warn:#ffdc94;--ok:#2b6a56;--okbg:#dcebdc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:max(4vw,16px)}
+main{flex:1;padding-block:clamp(24px,4vw,52px) 64px}
+h1,h2,h3{font-weight:500;line-height:1.12;margin:0;text-wrap:balance}h1:focus{outline:0}
+h1{font-size:clamp(31px,4.4vw,48px)}h2{font-size:25px}h3{font-size:19px;line-height:1.3}
+p{margin:.5em 0;max-width:66ch}.lead{font-size:18px;color:var(--soft)}.soft{color:var(--soft)}small,.small{font-size:14px}
+button,.btn,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;border-color:var(--ink);transition:transform .15s,background .15s}
+button:hover:not(:disabled){background:var(--deep)}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed}
+.main{background:var(--hot);border-color:var(--hot);color:#1d1208}.main:hover:not(:disabled){background:#ff7642}
+.big{min-height:54px;padding:12px 24px;font-size:18px}
+.link{border:0;background:none;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+select,input{width:100%}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.apart{justify-content:space-between}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.6vw,30px)}
+.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
+.name{border:0;background:none;padding:8px 0;font-weight:600;font-size:17px}
+
+.steps{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.steps li{position:relative;text-align:center}
+.steps li+li::before,.steps li+li::after{content:"";position:absolute;top:21px;right:50%;width:100%;height:3px;background:var(--line)}
+.steps li+li::after{background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}.steps li.past+li::after{transform:scaleX(1)}
+.steps button{position:relative;z-index:1;border:0;background:none;padding:4px 2px;flex-direction:column;gap:5px;font-size:14px;width:100%;opacity:1;justify-content:flex-start}
+.steps button:hover{background:none}.steps i{font-style:normal;font-weight:600;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);transition:background .3s,border-color .3s}
+.steps .past i{background:var(--hot);border-color:var(--hot)}.steps .now i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps button:disabled{color:var(--soft)}.steps .now{font-weight:600}
+#where{display:none;text-align:center;margin:6px auto 0}
+
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.demo{padding:clamp(20px,3vw,36px)}.cells{position:relative;display:grid;grid-template-columns:repeat(10,1fr);margin-block:58px 54px;border:2px solid var(--ink);border-radius:8px}
+.cells span{height:58px;display:grid;place-items:center;font-size:18px;color:var(--soft)}.cells span+span{border-left:1px solid var(--line)}
+.cells b{position:absolute;top:0;width:10%;height:100%;display:grid;place-items:center;font-size:25px;font-weight:600}
+.cells b em{position:absolute;font-style:normal;font-size:14px;white-space:nowrap}.cells .a{left:10%;background:var(--ink);color:var(--bg)}.cells .a em{bottom:calc(100% + 10px);left:0;color:var(--ink)}
+.cells .z{left:70%;background:var(--hot)}.cells .z em{top:calc(100% + 10px);right:0;color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:clamp(36px,5vw,64px);padding-top:26px;border-top:1px solid var(--line)}.four p{margin:4px 0 0}
+
+.file{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;margin-top:26px;align-items:stretch}
+.drop{position:relative;display:grid;place-items:center;align-content:center;text-align:center;gap:6px;min-height:290px;padding:26px;border:2px dashed #b9a67f;border-radius:14px;background:var(--panel);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.drop:hover,.drop.over{background:#fff3e2;border-color:var(--hot)}.drop.over{transform:scale(1.015)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.drop:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.drop svg{transition:transform .25s}.drop:hover svg,.drop.over svg{transform:translateY(-5px)}
+.fake{border:1px solid var(--ink);border-radius:8px;padding:9px 18px;font-weight:500;margin-top:8px}
+.got{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.tick{width:52px;height:52px;border-radius:50%;background:var(--okbg);display:grid;place-items:center;margin-bottom:8px}.tick path{stroke-dasharray:1}
+.fname{font-size:20px;font-weight:500;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top;font-size:15px}th{font-weight:500;color:var(--soft);border-top:0}td small{display:block;color:var(--soft)}
+.mini td,.mini th{font-size:14px;white-space:nowrap;padding-right:18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;align-items:end}.map label{font-size:14px}
+.nav{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+
+.set{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:4px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.set:first-of-type{border-top:0}.set span small{display:block;color:var(--soft)}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:14px 10px}.rates label{font-size:14px}.rates input{margin-top:4px}
+.stackup{display:grid;gap:20px;margin-top:26px}
+
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:26px 20px}.sum div{border-radius:14px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.35}.sum b{display:block;font-size:42px;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}
+.sum .h{background:var(--hot);border-color:var(--hot);color:#1d1208}.sum .w{background:var(--warn);border-color:var(--warn)}
+.dial{margin-top:14px}.dial button{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:8px 0;font-weight:400;line-height:1.3}
+.dial button:hover{background:#fff3e2}.ends{display:flex;justify-content:space-between;margin-left:280px;font-size:14px;color:var(--soft)}
+.track{position:relative;height:30px;margin-inline:16px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc((100% - 1px)/9))}
+.track i{position:absolute;top:13px;height:4px;background:var(--hot)}.track i.ok{background:#b9a67f}
+.track b{position:absolute;top:1px;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600}
+.track .say{background:var(--ink);color:var(--bg)}.track .dat{background:var(--hot);color:#1d1208;border-radius:5px;left:var(--b)}.track .dat.ok{background:var(--panel);color:var(--ink);border:2px solid var(--ink)}
+.key{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:6px;background:var(--ink);border-radius:50%}.key.g{background:var(--hot);border-radius:4px;margin-left:16px}
+.tabs{margin:36px 0 16px;border-bottom:1px solid var(--line);gap:4px}.tabs button{border:0;background:none;border-radius:8px 8px 0 0;border-bottom:3px solid transparent;font-size:18px;padding-inline:16px}.tabs [aria-pressed=true]{border-color:var(--hot);font-weight:600}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 40px;margin-bottom:16px;transition:opacity .3s;scroll-margin-top:16px}article.done{opacity:.6}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:3px 11px;border-radius:20px;background:var(--deep)}.tag.bad{background:var(--hot);color:#1d1208}.tag.check{background:var(--warn)}.tag.ok{background:var(--okbg);color:#1d4d3e}.tag.none{color:var(--soft);font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 14px}.facts div{font-size:14px;color:var(--soft)}.facts b{display:block;font-size:24px;line-height:1.2;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.ask{font-weight:600}
+.chart{position:relative}.chart svg{display:block;width:100%;height:250px;touch-action:pan-y}.chart text{font-size:13px;fill:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;display:none}
+.gauge{position:relative;height:44px;margin:44px 0 36px;border-radius:6px}.gauge i{position:absolute;inset:-8px auto -8px;width:6px;margin-left:-3px;background:var(--hot);border-radius:3px}.gauge span{position:absolute;top:48px;font-size:13px;transform:translateX(-50%)}
+dialog{border:0;border-radius:16px;background:var(--panel);color:inherit;max-width:720px;width:calc(100% - 32px);padding:clamp(20px,4vw,36px)}dialog::backdrop{background:#231f1a88}
+#toast{position:fixed;z-index:5;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;width:max-content;max-width:calc(100% - 32px)}#toast:empty{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+.fwd{animation:fwd .38s cubic-bezier(.2,.7,.2,1)}.back{animation:back .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes fwd{from{opacity:0;transform:translateX(44px)}}@keyframes back{from{opacity:0;transform:translateX(-44px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes slide{from{left:var(--a)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes line{from{stroke-dashoffset:1}}@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.15)}}
+.cells .z{animation:walk 1.5s .5s cubic-bezier(.6,0,.2,1) backwards}@keyframes walk{from{left:10%}}.cells .a{z-index:1}
+.new .tick{animation:pop .4s}.new .tick path{animation:line .4s .25s backwards}
+.enter .sum div,.enter article{animation:rise .5s calc(var(--i)*90ms) backwards}
+.enter .track .dat{animation:slide .9s calc(.4s + var(--i)*90ms) cubic-bezier(.6,0,.2,1) backwards}.enter .track i{animation:grow .9s calc(.4s + var(--i)*90ms) cubic-bezier(.6,0,.2,1) backwards}
+.enter .chart polyline{stroke-dasharray:1;animation:line 1.6s .5s ease-out backwards}.enter .chart .dot{animation:fade .3s 1.7s backwards}@keyframes fade{from{opacity:0}}
+}
+@media(max-width:800px){.home,.file,article{grid-template-columns:minmax(0,1fr)}.four,.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.drop{min-height:220px}}
+@media(max-width:680px){.steps span{display:none}#where{display:block}.dial button{grid-template-columns:minmax(0,1fr);gap:4px}.ends{margin-left:0}.rates{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:minmax(0,1fr) 110px}
+.cells span{font-size:15px;height:46px}.cells b{font-size:19px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0 4px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft)}}
+@media print{.noprint,.bar,.steps,#where,.nav{display:none!important}article,.card{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head><body>
+
+<header class="bar"><div class="wrap"><button class="name" id="home">FMEA Reality Check</button><button class="link" id="how">How it decides</button></div></header>
+<nav class="wrap" id="stepper" aria-label="Steps" hidden><ol class="steps" id="steps"></ol><p id="where" class="small"></p></nav>
+
+<main class="wrap">
+<section id="p-home">
+<div class="home"><div><h1 tabindex="-1">Does your data agree with your FMEA?</h1>
+<p class="lead">Add your PFMEA and the process data you already have. In a few short steps you get a list of ratings the evidence does not support, and a PDF for your next FMEA meeting.</p>
+<div class="row" style="margin-top:24px"><button class="main big" id="begin">Check my files</button><button class="big" id="sample">See an example</button></div>
+<p class="soft small" style="margin-top:18px">Free, no sign-up. Files are read in this browser tab and are never uploaded.</p></div>
+<div class="card demo" role="img" aria-label="Example: the FMEA rates bore oversize as 2 for occurrence, but the measurements suggest 8."><h3>Bore oversize: how often does it happen?</h3>
+<div class="cells"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><b class="z">8<em>Measurements suggest 8</em></b><b class="a">2<em>The FMEA says 2</em></b></div>
+<p class="soft small">From the simulated example. 1 is rare, 10 is very frequent.</p></div></div>
+<div class="four"><div><h3>Occurrence</h3><p class="soft small">Is the failure as rare as you rated it?</p></div><div><h3>Detection</h3><p class="soft small">Can the gauge really catch it?</p></div><div><h3>Coverage</h3><p class="soft small">Is a serious failure missing from the control plan?</p></div><div><h3>Stability</h3><p class="soft small">Has the process moved since the last review?</p></div></div>
+</section>
+
+<section id="p-file" hidden></section>
+
+<section id="p-limits" hidden><h1 tabindex="-1">Check your limits</h1><p class="lead">These are common starting values, not a standard. Change them to match your company’s rating tables, or keep them and continue.</p>
+<div class="stackup"><div class="card" id="linkcard" hidden><h2>Match failures to measurements</h2><p class="soft">These failure modes do not match anything in your control plan or measurements. Pick the right characteristic if there is one, or leave them as they are.</p><div class="map" id="links"></div></div>
+<div id="settings" class="stackup" style="margin:0"><div class="card"><h2 style="margin-bottom:8px">When to raise a flag</h2><div id="general"></div></div>
+<div class="card"><h2>Occurrence rating table</h2><p class="soft">The highest defect rate allowed for each rating, in parts per million.</p><div class="rates" id="occ"></div><p class="soft small">Anything higher is a 10. A rating of 1 means the failure is prevented by design, so data alone never suggests it.</p></div></div></div>
+<div class="row apart nav"><button data-go="3">Back</button><div class="row"><button class="link" id="reset">Reset to starting values</button><button class="main" data-go="5">See my results</button></div></div></section>
+
+<section id="p-results" hidden>
+<div class="row apart" style="align-items:end"><div><h1 tabindex="-1" id="verdict"></h1><p class="soft" id="source"></p></div><div class="row noprint"><button class="main" id="pdf">Download PDF report</button><button id="copy">Copy as text</button></div></div>
+<div class="sum" id="sum"></div>
+<div class="card" id="dialcard"><div class="row apart"><h2>Occurrence ratings against your data</h2><span class="small"><i class="key"></i>FMEA says<i class="key g"></i>Data suggests</span></div><div class="dial" id="dial"></div></div>
+<div class="row tabs noprint" id="tabs"><button data-tab="findings" aria-pressed="true">Findings</button><button data-tab="all" aria-pressed="false">All checks</button></div>
+<div id="findings"></div>
+<div id="all" class="card" hidden><p class="soft" style="margin-top:0">“Not checked” means the evidence was missing. It never counts as a pass.</p><div id="matrix"></div></div>
+<div class="row apart nav"><button data-go="4">Back to limits</button><button id="again">Start with new files</button></div></section>
+</main>
+
+<dialog id="method" aria-labelledby="mh"><div class="row apart"><h2 id="mh">How it decides</h2><form method="dialog"><button>Close</button></form></div>
+<p><b>Occurrence.</b> Estimates the out-of-spec rate from Ppk, assuming a normal distribution, then looks it up in your rating table. It says “contradiction” only if the optimistic end of the 95% interval still disagrees. It needs 25 readings.</p>
+<p><b>Detection.</b> Runs a crossed Gage R&amp;R by ANOVA and compares the gauge with your limit, as a share of tolerance when there are two spec limits, otherwise of study variation.</p>
+<p><b>Coverage.</b> Looks for a control plan entry and a written reaction plan.</p>
+<p><b>Stability.</b> Compares readings after the last FMEA review with control limits set from the readings before it. It needs 20 before and 10 after.</p>
+<p><b>False alarms.</b> In 2,000 simulated processes that were stable and correctly rated, 25 were wrongly called a contradiction and 233 were marked worth checking. Treat “worth checking” as a prompt to look, not a problem.</p>
+<p><b>What it cannot know.</b> One measured characteristic does not represent every cause of a failure, and a gauge study is only one part of a detection rating. So this tool raises questions for the team. It never proposes a new rating, and it does not certify compliance.</p></dialog>
+<div id="toast" role="status"></div>
+
+<script id="engine">
+// Pure logic: no page access here except in readXlsx (DOMParser). Tested by tests/test.js
+const FIELDS={
+ fmea:{title:'PFMEA',need:['mode','s'],f:{id:['id','no','item','number','line'],step:['processstep','operation','process','step','processfunction'],mode:['failuremode','potentialfailuremode'],char:['characteristic','productcharacteristic','processcharacteristic','feature','parameter'],s:['severity','sev','s'],o:['occurrence','occ','o'],d:['detection','det','d'],reviewed:['lastreview','reviewed','reviewdate','lastreviewed','revisiondate','fmeadate']}},
+ plan:{title:'Control plan',need:['char'],f:{step:['processstep','operation','process','step'],char:['characteristic','productcharacteristic','processcharacteristic','feature','parameter'],lsl:['lsl','lowerspec','lowerlimit','min','lowerspeclimit'],usl:['usl','upperspec','upperlimit','max','upperspeclimit'],spec:['specification','spec','tolerance','specificationtolerance'],method:['controlmethod','method','measurementtechnique','evaluationmeasurementtechnique','gauge'],reaction:['reactionplan','reaction','correctiveaction']}},
+ data:{title:'Measurements',need:['value'],f:{char:['characteristic','feature','parameter','dimension'],value:['value','measurement','reading','result','measured'],date:['date','datetime','timestamp','time','measuredat']}},
+ gage:{title:'Gauge study (Gage R&R)',need:['part','op','value'],f:{char:['characteristic','feature','parameter','dimension'],part:['part','partno','sample','partid','partnumber'],op:['operator','appraiser','inspector'],value:['value','measurement','reading','result','measured']}}};
+const LABEL={id:'ID',step:'Process step',mode:'Failure mode',char:'Characteristic',s:'Severity',o:'Occurrence',d:'Detection',reviewed:'Last review date',lsl:'Lower spec limit',usl:'Upper spec limit',spec:'Spec as text',method:'Control method',reaction:'Reaction plan',value:'Value',date:'Date',part:'Part',op:'Operator'};
+const DEFAULTS={sev:8,det:4,gap:2,grr:30,dmy:'dmy',ppm:[0,1,10,100,500,2000,10000,20000,50000]};
+const norm=x=>String(x??'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu,'');
+
+function parseCsv(t){
+ t=t.replace(/^\uFEFF/,'');const line=t.split(/\r?\n/).find(l=>l.trim())||'';
+ const sep=[',',';','\t'].map(c=>[line.split(c).length,c]).sort((a,b)=>b[0]-a[0])[0][1];
+ const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const k=t[i];
+  if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}
+  else if(k==='"'&&c==='')q=true;else if(k===sep){r.push(c);c=''}
+  else if(k==='\n'){r.push(c.replace(/\r$/,''));rows.push(r);r=[];c=''}else c+=k}
+ if(c||r.length){r.push(c.replace(/\r$/,''));rows.push(r)}
+ return {rows:rows.filter(r=>r.some(x=>x.trim())),comma:sep===';'}}
+
+async function readXlsx(buf){
+ const v=new DataView(buf),u=new Uint8Array(buf),dec=new TextDecoder();let e=buf.byteLength-22;
+ while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw Error('This is not a readable .xlsx file. If it is an old .xls or password-protected, save it as .xlsx or CSV first.');
+ const dir={};let p=v.getUint32(e+16,true);
+ for(let n=v.getUint16(e+10,true);n--;){const nl=v.getUint16(p+28,true);dir[dec.decode(u.subarray(p+46,p+46+nl))]={m:v.getUint16(p+10,true),size:v.getUint32(p+20,true),at:v.getUint32(p+42,true)};p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+ const xml=async name=>{const f=dir[name];if(!f)return null;const s=f.at+30+v.getUint16(f.at+26,true)+v.getUint16(f.at+28,true);let b=u.subarray(s,s+f.size);
+  if(f.m===8)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  return new DOMParser().parseFromString(dec.decode(b),'application/xml')};
+ const all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],text=n=>all(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const ss=await xml('xl/sharedStrings.xml'),strs=ss?all(ss,'si').map(text):[];
+ const wb=await xml('xl/workbook.xml'),rel=await xml('xl/_rels/workbook.xml.rels');if(!wb||!rel)throw Error('No worksheets were found in this file.');
+ const to={};all(rel,'Relationship').forEach(r=>to[r.getAttribute('Id')]=r.getAttribute('Target'));
+ const at=a=>{const m=/([A-Z]+)(\d+)/.exec(a);let c=0;for(const k of m[1])c=c*26+k.charCodeAt(0)-64;return[m[2]-1,c-1]};
+ const out=[];
+ for(const s of all(wb,'sheet')){const id=[...s.attributes].find(a=>a.localName==='id'&&a.prefix)?.value,t=to[id]||'';const x=await xml(t[0]==='/'?t.slice(1):'xl/'+t);if(!x)continue;
+  const g=[];for(const c of all(x,'c')){const ref=c.getAttribute('r');if(!ref)continue;const[r,k]=at(ref),ty=c.getAttribute('t'),val=all(c,'v')[0]?.textContent??'';(g[r]??=[])[k]=ty==='s'?strs[+val]:ty==='inlineStr'?text(c):ty==='e'?'':val}
+  for(const m of all(x,'mergeCell')){const[a,b]=m.getAttribute('ref').split(':').map(at);if(!b||a[1]!==b[1])continue;const z=g[a[0]]?.[a[1]];for(let r=a[0]+1;r<=b[0]&&r<g.length;r++)(g[r]??=[])[a[1]]=z}
+  out.push({name:s.getAttribute('name'),rows:Array.from(g,r=>Array.from(r||[],c=>c??'')).filter(r=>r.some(c=>String(c).trim()))})}
+ return out}
+
+function guess(head,role){
+ const h=head.map(norm),map={},used=new Set();let score=0;const F=FIELDS[role].f;
+ for(const pass of [0,1])for(const k in F){if(k in map)continue;let i=-1;
+  for(const a of F[k]){i=h.findIndex((x,j)=>x&&!used.has(j)&&(pass?a.length>3&&x.includes(a)&&!(/^[sod]$/.test(k)&&/control|action|plan|new|recommend/.test(x)):x===a));if(i>=0)break}
+  if(i>=0){map[k]=i;used.add(i);score+=pass?1:3}}
+ return{map,score}}
+function findTable(rows,role){let best={score:-1,map:{},row:0};
+ for(let i=0;i<Math.min(30,rows.length);i++){const g=guess(rows[i],role);if(g.score>best.score)best={...g,row:i}}return best}
+
+function num(x,comma){
+ let s=String(x??'').trim().replace(/[\s\u00a0]/g,'').replace('\u2212','-');if(!s)return NaN;
+ if(s.includes(',')){if(s.includes('.')){if(!/^[-+]?\d{1,3}(,\d{3})+\.\d+$/.test(s))return NaN;s=s.replace(/,/g,'')}
+  else if(comma||!/^[-+]?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(',','.');else return NaN}
+ return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)?+s:NaN}
+function parseDates(list,order){
+ let o=order;for(const x of list){const m=/^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-]\d{2,4}/.exec(x);if(m){if(+m[1]>12){o='dmy';break}if(+m[2]>12){o='mdy';break}}}
+ return list.map(x=>{const s=String(x??'').trim();let m;
+  if(/^\d{5}(\.\d+)?$/.test(s))return Math.round((+s-25569)*864e5);
+  let y,mo,d;if(m=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s))[y,mo,d]=[+m[1],+m[2],+m[3]];
+  else if(m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})(?!\d)/.exec(s)){y=+m[3];if(y<100)y+=2000;[d,mo]=o==='dmy'?[+m[1],+m[2]]:[+m[2],+m[1]]}
+  else return NaN;
+  const t=/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap]m)?/i.exec(s.slice(m[0].length));let h=t?+t[1]:0;if(t?.[4])h=h%12+(/p/i.test(t[4])?12:0);
+  const q=Date.UTC(y,mo-1,d,h,t?+t[2]:0,t?+(t[3]||0):0),b=new Date(q);return b.getUTCMonth()===mo-1&&b.getUTCDate()===d?q:NaN})}
+function parseSpec(s,c){s=String(s??'').replace(/\u2212/g,'-');const N='([-+]?\\d+(?:[.,]\\d+)?)',n=x=>num(x,true);let m;
+ if(m=RegExp(N+'\\s*[a-zµ]*\\s*(?:±|\\+\\s*/\\s*-)\\s*'+N,'i').exec(s)){const a=n(m[1]),b=n(m[2]);return[a-b,a+b]}
+ if(m=RegExp(N+'\\s*(?:-|–|to)\\s*'+N,'i').exec(s))return[n(m[1]),n(m[2])];
+ if(m=RegExp('(?:max\\.?|≤|<=?)\\s*'+N,'i').exec(s)||RegExp(N+'\\s*[a-zµ]*\\s*max','i').exec(s))return[NaN,n(m[1])];
+ if(m=RegExp('(?:min\\.?|≥|>=?)\\s*'+N,'i').exec(s)||RegExp(N+'\\s*[a-zµ]*\\s*min','i').exec(s))return[n(m[1]),NaN];
+ return[NaN,NaN]}
+
+// ---- statistics
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+function erfc(x){const z=Math.abs(x),t=1/(1+z/2),r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r}
+const tail=z=>erfc(z/Math.SQRT2)/2;
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5.395239384953e-6];let t=x+5.5,s=1.000000000190015,y=x;t-=(x+.5)*Math.log(t);for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const f=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));
+ const cf=(a,b,x)=>{const T=1e-300;let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<T?T:d);let h=d;for(let m=1;m<300;m++){let k=m*(b-m)*x/((a+2*m-1)*(a+2*m));d=1/(1+k*d||T);c=1+k/c||T;h*=d*c;k=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));d=1/(1+k*d||T);c=1+k/c||T;const z=d*c;h*=z;if(Math.abs(z-1)<1e-12)break}return h};
+ return x<(a+1)/(a+b+2)?f*cf(a,b,x)/a:1-f*cf(b,a,1-x)/b}
+const fP=(F,a,b)=>betai(b/2,a/2,b/(b+a*F));
+function capability(x,l,u){
+ const n=x.length,m=mean(x),s=sd(x),w=mean(x.slice(1).map((v,i)=>Math.abs(v-x[i])))/1.128,side=q=>Math.min(isNaN(l)?1/0:(m-l)/(3*q),isNaN(u)?1/0:(u-m)/(3*q));
+ const ppk=side(s),se=Math.sqrt(1/(9*n)+ppk*ppk/(2*(n-1)));
+ const ppm=1e6*((isNaN(l)?0:tail((m-l)/s))+(isNaN(u)?0:tail((u-m)/s)));
+ return{n,m,s,w,ppk,cpk:side(w),lo:ppk-1.96*se,hi:ppk+1.96*se,ppm,best:Math.min(ppm,1e6*tail(3*(ppk+1.96*se))),out:x.filter(v=>v<l||v>u).length,skew:n/((n-1)*(n-2))*x.reduce((a,v)=>a+((v-m)/s)**3,0)}}
+function occFrom(ppm,T){for(let i=1;i<9;i++)if(ppm<=T[i])return i+1;return 10}
+function gageRR(rows,tol){
+ const P=[...new Set(rows.map(r=>r.part))],O=[...new Set(rows.map(r=>r.op))],p=P.length,o=O.length;
+ if(p<2||o<2)return{err:'the gauge study needs at least 2 parts and 2 operators'};
+ const C=P.map(a=>O.map(b=>rows.filter(r=>r.part===a&&r.op===b).map(r=>r.value))),r=C[0][0].length;
+ if(r<2||C.flat().some(c=>c.length!==r))return{err:'every operator must measure every part the same number of times, at least twice'};
+ const g=mean(rows.map(r=>r.value)),sq=(a,k)=>k*a.reduce((s,x)=>s+(x-g)**2,0);
+ const sp=sq(C.map(c=>mean(c.flat())),o*r),so=sq(O.map((_,j)=>mean(C.flatMap(c=>c[j]))),p*r),sc=sq(C.flat().map(mean),r),st=sq(rows.map(r=>r.value),1);
+ const a=p-1,b=o-1,ab=a*b,de=p*o*(r-1),spo=Math.max(0,sc-sp-so),se=Math.max(0,st-sc),mpo=spo/ab,me=se/de;
+ const pInt=me>0?fP(mpo/me,ab,de):0,pool=pInt>.05,E=pool?(spo+se)/(ab+de):me,D=pool?E:mpo,nn=x=>Math.max(0,x);
+ const rep=E,opr=nn((so/b-D)/(p*r)),int=pool?0:nn((mpo-me)/r),part=nn((sp/a-D)/(o*r)),grr=rep+opr+int,tot=grr+part;
+ if(!(tot>0))return{err:'the gauge study readings do not vary'};
+ return{p,o,r,grr:Math.sqrt(grr),part:Math.sqrt(part),pInt,pool,rep:Math.sqrt(rep),repro:Math.sqrt(opr+int),sv:100*Math.sqrt(grr/tot),tol:tol>0?600*Math.sqrt(grr)/tol:NaN,ndc:Math.max(1,Math.floor(1.41*Math.sqrt(part/(grr||1e-300))))}}
+function stability(pts,when){
+ const day=Math.floor(when/864e5),b=pts.filter(p=>Math.floor(p.t/864e5)<=day).map(p=>p.v),a=pts.filter(p=>Math.floor(p.t/864e5)>day).map(p=>p.v);
+ if(b.length<20||a.length<10)return{err:`needs 20 readings before the review and 10 after; found ${b.length} and ${a.length}`};
+ const m=mean(b),w=mean(b.slice(1).map((v,i)=>Math.abs(v-b[i])))/1.128;if(!w)return{err:'the readings do not vary'};
+ const ucl=m+3*w,lcl=m-3*w,beyond=a.filter(v=>v>ucl||v<lcl).length;let run=0,k=0,side=0;
+ for(const v of a){const q=Math.sign(v-m);k=q&&q===side?k+1:1;side=q;run=Math.max(run,q?k:0)}
+ const shift=(mean(a)-m)/w,t=(mean(a)-m)/Math.sqrt(sd(a)**2/a.length+sd(b)**2/b.length);
+ return{m,w,ucl,lcl,beyond,run,far:a.some(v=>Math.abs(v-m)>4.5*w),shift,t,na:a.length,nb:b.length,after:mean(a)}}
+
+// ---- turn mapped tables into records
+function records(tab,role,set){
+ const{rows,row,map,comma}=tab,body=rows.slice(row+1),get=(r,k)=>map[k]==null?'':String(r[map[k]]??'').trim(),warn=[];let out=[];
+ const count=(n,t)=>n&&warn.push(`${n} ${n===1?'row':'rows'} skipped: ${t}`);
+ if(role==='fmea'){let step='',bad=0;const D=parseDates(body.map(r=>get(r,'reviewed')),set.dmy),rate=(r,k)=>{const v=num(get(r,k),comma);if(get(r,k)&&!(Number.isInteger(v)&&v>=1&&v<=10)){bad++;return NaN}return v};
+  body.forEach((r,i)=>{step=get(r,'step')||step;if(!get(r,'mode'))return;out.push({key:'r'+i,id:get(r,'id'),step,mode:get(r,'mode'),char:get(r,'char'),s:rate(r,'s'),o:rate(r,'o'),d:rate(r,'d'),reviewed:D[i]})});
+  if(bad)warn.push(`${bad} rating${bad>1?'s are':' is'} not a whole number from 1 to 10 and ${bad>1?'were':'was'} ignored`);
+  const nd=body.filter((r,i)=>get(r,'reviewed')&&isNaN(D[i])).length;if(nd)warn.push(`${nd} review dates could not be read`)}
+ if(role==='plan'){let step='';for(const r of body){step=get(r,'step')||step;if(!get(r,'char'))continue;let l=num(get(r,'lsl'),comma),u=num(get(r,'usl'),comma);if(isNaN(l)&&isNaN(u))[l,u]=parseSpec(get(r,'spec'),comma);
+   if(l>=u){warn.push(`${get(r,'char')}: lower limit is not below the upper limit, so both were ignored`);l=u=NaN}
+   out.push({step,char:get(r,'char'),lsl:l,usl:u,method:get(r,'method'),reaction:get(r,'reaction')})}}
+ if(role==='data'){const D=parseDates(body.map(r=>get(r,'date')),set.dmy);let bad=0;const cols=map.char!=null?null:(tab.wide||[]);
+  body.forEach((r,i)=>{const add=(c,x)=>{const v=num(x,comma);if(isNaN(v)){if(String(x??'').trim())bad++}else out.push({char:c,v,t:D[i],i})};
+   if(cols)cols.forEach(([c,k])=>add(c,r[k]));else if(get(r,'char'))add(get(r,'char'),get(r,'value'))});
+  count(bad,'the value is not a clear number');const nd=out.filter(x=>isNaN(x.t)).length;if(nd&&map.date!=null)warn.push(`${nd} readings have no readable date`)}
+ if(role==='gage'){let bad=0;for(const r of body){const v=num(get(r,'value'),comma);if(isNaN(v)||!get(r,'part')||!get(r,'op'))bad++;else out.push({char:get(r,'char'),part:get(r,'part'),op:get(r,'op'),value:v})}count(bad,'part, operator or value is missing')}
+ return{out,warn}}
+
+const fmt=(x,d=2)=>isNaN(x)?'–':Number(x).toFixed(d),big=x=>x<1?'under 1':x<100?x.toFixed(0):Number(x.toPrecision(2)).toLocaleString('en');
+function analyse(D,set,links={}){
+ const group=(a)=>{const m=new Map();for(const x of a||[]){const k=norm(x.char);m.has(k)?m.get(k).push(x):m.set(k,[x])}return m};
+ const plan=group(D.plan),data=group(D.data),gage=group(D.gage),findings=[],rows=[];
+ for(const f of D.fmea||[]){
+  const char=links[f.key]??f.char,k=norm(char),cps=k&&plan.get(k)||[],cp=cps.find(c=>norm(c.step)===norm(f.step))||cps[0];
+  const res={};const R={f,char,cp,res};rows.push(R);const no=(c,w)=>res[c]={st:'none',why:w};
+  const put=(check,st,why,x)=>{res[check]={st,why};if(st!=='ok')findings.push({key:f.key+check,check,st,f,char,why,...x})};
+  const ok=(c,w)=>res[c]={st:'ok',why:w};
+  // coverage
+  if(!D.plan)no('coverage','no control plan loaded');
+  else if(!cp){const w=k?`“${char}” is not in the control plan`:'not linked to a characteristic';
+   if(f.s>=set.sev)put('coverage',k?'bad':'check',w,{title:`Severity ${f.s} failure with no control plan entry`,facts:[[f.s,'severity'],['None','control plan entry']],ask:k?'What stops this failure reaching the customer, and where is that control written down?':'Which control plan entry covers this failure? Link it below, or add one.',notes:[]});
+   else no('coverage',w+`; severity is below ${set.sev}`)}
+  else if(!cp.reaction)put('coverage','check','no reaction plan',{title:'Control exists, but nobody is told what to do when it fails',facts:[[f.s||'–','severity'],['Blank','reaction plan']],ask:`If ${char} goes out of limits tonight, who stops the line and what happens to the parts?`,notes:[]});
+  else ok('coverage','control and reaction plan found');
+  // data
+  let pts=k&&data.get(k)||[];pts=pts.every(p=>!isNaN(p.t))?[...pts].sort((a,b)=>a.t-b.t||a.i-b.i):pts;const xs=pts.map(p=>p.v);
+  let st=null;
+  if(!D.data)no('stability','no measurements loaded');else if(!k)no('stability','not linked to a characteristic');else if(!xs.length)no('stability',`no measurements for “${char}”`);
+  else if(isNaN(f.reviewed))no('stability','no review date');else if(pts.some(p=>isNaN(p.t)))no('stability','some readings have no date');
+  else{st=stability(pts,f.reviewed);if(st.err)no('stability',st.err);else{
+   const moved=Math.abs(st.shift)>=.5&&Math.abs(st.t)>=3,x={title:moved?'The process moved after the last FMEA review':'Unusual readings since the last FMEA review',facts:[[`${st.shift>0?'+':'−'}${fmt(Math.abs(st.shift),1)}σ`,'average shift'],[st.beyond,`of ${st.na} beyond control limits`],[st.run,'longest run on one side']],ask:'What changed after the review: tool, material, setup, program or people? Does the FMEA cover it?',notes:moved?[]:['One or two signals can occur by chance in a long series. Look at the chart before acting.'],chart:{pts,st,cp,when:f.reviewed}};
+   if(moved)put('stability','bad',`average moved ${fmt(Math.abs(st.shift),1)}σ`,x);else if(st.beyond>1||st.run>=9||st.far)put('stability','check','some control chart signals',x);else ok('stability','no shift since review')}}
+  // occurrence
+  const lim=cp&&(!isNaN(cp.lsl)||!isNaN(cp.usl));
+  if(isNaN(f.o))no('occurrence','no occurrence rating');else if(!D.data)no('occurrence','no measurements loaded');else if(!k)no('occurrence','not linked to a characteristic');else if(!xs.length)no('occurrence',`no measurements for “${char}”`);
+  else if(!lim)no('occurrence','no spec limits in the control plan');else if(xs.length<25)no('occurrence',`only ${xs.length} readings; needs 25`);else if(!(sd(xs)>0))no('occurrence','the readings do not vary');
+  else{const c=capability(xs,cp.lsl,cp.usl),est=occFrom(c.ppm,set.ppm),best=occFrom(c.best,set.ppm);R.cap=c;R.est=est;
+   if(est-f.o>=set.gap){const skew=Math.abs(c.skew)>1,strong=best>f.o&&!(skew&&!c.out),notes=[];
+    if(!strong)notes.push('The gap could still be sampling error or the shape of the data. Collect more readings before deciding.');
+    if(skew)notes.push('The readings are skewed, so the normal-distribution estimate may be off.');
+    if(st&&!st.err&&['bad','check'].includes(res.stability.st))notes.push('The process is not stable, so Ppk describes the past and may not predict the future.');
+    put('occurrence',strong?'bad':'check',`rated ${f.o}, data suggests about ${est}`,{gapSize:est-f.o,title:`Rated ${f.o} for occurrence, but the data looks like ${est}`,facts:[[fmt(c.ppk),`Ppk (95%: ${fmt(c.lo)} to ${fmt(c.hi)})`],[fmt(c.cpk),'Cpk'],[big(c.ppm),'estimated ppm out of spec'],[c.out,`of ${c.n} readings out of spec`]],ask:`What evidence supported an occurrence rating of ${f.o}, and is it still true?`,notes,chart:{pts,cp,spec:true}})}
+   else{ok('occurrence',f.o-est>=set.gap?`rated ${f.o}, data suggests about ${est}, so the rating is cautious`:`rated ${f.o}, data suggests about ${est}`);if(f.o-est>=set.gap)res.occurrence.word='No concern'}}
+  // detection
+  const gs=k&&gage.get(k)||[];
+  if(isNaN(f.d))no('detection','no detection rating');else if(!D.gage)no('detection','no gauge study loaded');else if(!k)no('detection','not linked to a characteristic');else if(!gs.length)no('detection',`no gauge study for “${char}”`);
+  else{const g=gageRR(gs,cp?cp.usl-cp.lsl:NaN);if(g.err)no('detection',g.err);else{const useT=!isNaN(g.tol),v=useT?g.tol:g.sv,of=useT?'of tolerance':'of study variation';R.grr=v;
+   if(v<=10||f.d>set.det)ok('detection',`gauge uses ${fmt(v,0)}% ${of}`+(v>set.grr?`; rating ${f.d} already allows for weak detection`:''));
+   else put('detection',v>set.grr?'bad':'check',`gauge uses ${fmt(v,0)}% ${of}`,{title:v>set.grr?`Detection rated ${f.d}, but the gauge is not good enough`:`Detection rated ${f.d}, and the gauge is marginal`,facts:[[fmt(v,0)+'%',`Gage R&R, ${of}`],...(useT?[[fmt(g.sv,0)+'%','of study variation']]:[]),[g.ndc,'distinct categories (5 or more is usual)']],ask:g.repro>g.rep?'Operators disagree with each other more than with themselves. Is the measuring method clear and are people trained the same way?':'The same person gets different answers on the same part. Is the gauge worn, too coarse, or hard to position?',notes:[],gauge:v,of,lim:set.grr})}}
+ }
+ findings.sort((a,b)=>(a.st==='bad'?0:1)-(b.st==='bad'?0:1)||(b.f.s||0)-(a.f.s||0)||(b.gapSize||0)-(a.gapSize||0));
+ return{findings,rows}}
+
+// ---- simulated example
+function sampleTables(){
+ let z=20261;const u=()=>{z=(z*48271)%2147483647;return z/2147483647},g=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+ const fmea=[['ID','Process step','Failure mode','Characteristic','Severity','Occurrence','Detection','Last review'],
+ ['1','OP10 Turn flange','Flange too thin','Flange thickness','6','3','3','2026-08-10'],
+ ['2','OP20 Finish bore','Bore oversize, loose bearing','Bore diameter','8','2','3','2026-08-10'],
+ ['3','OP30 Cut seal groove','Groove too wide, seal leaks','Groove width','7','3','4','2026-08-10'],
+ ['4','OP40 Tap thread','Thread out of tolerance','Pitch diameter','7','3','2','2026-08-10'],
+ ['5','OP50 Drill cross-hole','Burr left in oil passage','Cross-hole burr','9','4','6','2026-08-10'],
+ ['6','OP60 Grind face','Face too rough','Face roughness Ra','5','5','4','2026-08-10'],
+ ['7','OP70 Press bearing','Bearing not fully seated','Press depth','8','3','3','2026-08-10']];
+ const plan=[['Process step','Characteristic','LSL','USL','Control method','Reaction plan'],
+ ['OP10 Turn flange','Flange thickness','11.900','12.100','Micrometer, 1 per hour','Hold parts since last good check, adjust offset'],
+ ['OP20 Finish bore','Bore diameter','25.000','25.021','Bore gauge, 1 per hour','Hold parts since last good check, change insert'],
+ ['OP30 Cut seal groove','Groove width','3.950','4.050','Groove caliper, 1 per hour','Stop, call setter, sort last hour'],
+ ['OP40 Tap thread','Pitch diameter','9.026','9.206','Thread micrometer, 1 per hour','Hold parts, change tap'],
+ ['OP60 Grind face','Face roughness Ra','','1.60','Roughness tester, 1 per shift','Dress wheel, recheck 5 parts'],
+ ['OP70 Press bearing','Press depth','17.950','18.050','Depth gauge, 1 per hour','']];
+ const spec={'Flange thickness':[12.001,.0225,3],'Bore diameter':[25.0135,.0036,4],'Groove width':[3.994,.0105,4],'Pitch diameter':[9.116,.0205,3],'Face roughness Ra':[1.12,.13,2],'Press depth':[18.001,.0115,3]};
+ const data=[['Date','Characteristic','Value']],t0=Date.UTC(2026,5,1);
+ for(const c in spec){const[m,s,d]=spec[c];for(let i=0;i<120;i++)data.push([new Date(t0+i*864e5).toISOString().slice(0,10),c,(m+s*g()+(c==='Groove width'&&i>78?1.25*s:0)).toFixed(d)])}
+ const gage=[['Characteristic','Part','Operator','Trial','Value']];
+ for(const[c,m,sp,rep,ops,d]of[['Bore diameter',25.0135,.0036,.00016,[0,.0001,-.0001],4],['Pitch diameter',9.116,.0205,.0062,[.012,-.011,.001],4],['Flange thickness',12,.0225,.0016,[0,.0006,-.0004],4]])
+  for(let p=1;p<=10;p++){const v=m+sp*g();ops.forEach((o,j)=>{for(let r=1;r<=3;r++)gage.push([c,'P'+p,'ABC'[j],''+r,(v+o+rep*g()).toFixed(d)])})}
+ return{fmea,plan,data,gage}}
+function makeTab(rows,role,comma,known=[]){const t=findTable(rows,role),tab={rows,comma,row:t.row,map:t.map,score:t.score};if(role==='data'&&(t.map.char==null||t.map.value==null)){const w=wideCols(rows,known);if(w.cols.length){tab.wide=w.cols;tab.row=w.row;delete tab.map.char;delete tab.map.value}}return tab}
+function wideCols(rows,known){const K=new Set(known.map(norm));let best={row:0,cols:[]};rows.slice(0,30).forEach((r,row)=>{const cols=r.map((h,i)=>[String(h).trim(),i]).filter(([h])=>h&&K.has(norm(h)));if(cols.length>best.cols.length)best={row,cols}});return best}
+</script>
+<script id="report">
+// Builds the PDF report directly, with no library. Tested by tests/test.js
+const CHECKS=['occurrence','detection','coverage','stability'],CAP={occurrence:'Occurrence',detection:'Detection',coverage:'Coverage',stability:'Stability'},WORD={bad:'Contradiction',check:'Worth checking',ok:'Agrees',none:'Not checked'};
+const tally=A=>{const b=A.findings.filter(f=>f.st==='bad').length;return{b,c:A.findings.length-b,n:A.rows.length,none:A.rows.reduce((s,r)=>s+CHECKS.filter(c=>r.res[c].st==='none').length,0)}};
+const verdict=A=>{const{b,c,n,none}=tally(A);return !n?'No failure modes to check yet':none===n*4?'No checks could run yet. Add more files.':b?`${b} rating${b===1?'':'s'} or control${b===1?'':'s'} your evidence contradicts`:c?`No contradictions, ${c} thing${c===1?'':'s'} worth checking`:'No disagreements found in the checks that could run'};
+const gaps=A=>A.rows.filter(r=>r.est).sort((a,b)=>(a.res.occurrence.st==='ok')-(b.res.occurrence.st==='ok')||Math.abs(b.est-b.f.o)-Math.abs(a.est-a.f.o));
+const day=t=>isNaN(t)?'':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function scale({pts,cp,st,when,spec}){
+ const ln=(spec?[[cp.lsl,'Lower spec'],[cp.usl,'Upper spec']]:[[st.lcl,'Lower limit'],[st.m,'Average'],[st.ucl,'Upper limit']]).filter(l=>!isNaN(l[0])),v=pts.map(p=>p.v),all=[...ln.map(l=>l[0]),...v];
+ let lo=all.reduce((a,b)=>Math.min(a,b)),hi=all.reduce((a,b)=>Math.max(a,b));const pad=(hi-lo)*.08||1;lo-=pad*2;hi+=pad;
+ return{ln,v,lo,hi,out:q=>spec?q<cp.lsl||q>cp.usl:q<st.lcl||q>st.ucl,cut:when!=null?pts.findIndex(p=>Math.floor(p.t/864e5)>Math.floor(when/864e5)):-1,dg:Math.min(5,Math.max(1,2-Math.floor(Math.log10(hi-lo)))),from:day(pts[0].t)||'First reading',to:day(pts.at(-1).t)||'Last reading'}}
+
+const WR='278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+const WB='278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
+const CP={'€':128,'‚':130,'„':132,'…':133,'Š':138,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'ž':158,'Ÿ':159},CW={'…':1000,'‘':222,'’':222,'“':333,'”':333,'„':333,'‚':222,'•':350,'—':1000,'™':1000,'°':400,'±':584,'×':584,'÷':584,'²':333,'³':333,'¹':333,'\u00a0':278,'Æ':1000,'æ':889,'Œ':1000,'ß':611};
+const pdfCode=c=>{const n=c.charCodeAt(0);return n>31&&n<127||n>159&&n<256?n:CP[c]};
+const clean=s=>String(s??'').normalize('NFC').replace(/σ/g,' sigma').replace(/\s+/g,' ').replace(/[\u2212\u2010\u2011]/g,'-').replace(/μ/g,'µ').replace(/≥ ?/g,'at least ').replace(/≤ ?/g,'at most ');
+const latin=s=>[...s].every(c=>pdfCode(c));
+
+// raster(text,size,bold) draws text the built-in fonts cannot show and returns {w,pw,ph,alpha}
+function pdfDoc(raster){
+ const pages=[],imgs=[];let ops;
+ const n=x=>+x.toFixed(2),H=842,rgb=h=>[1,3,5].map(i=>n(parseInt(h.slice(i,i+2),16)/255)).join(' ');
+ const d={
+  page(bg){ops=[];pages.push(ops);d.rect(0,0,595,842,bg)},pages,
+  width(s,z,b){s=clean(s);if(!latin(s)&&raster)return raster(s,z,b).w;let t=0;for(const c of s){const k=c.charCodeAt(0)-32,q=c.normalize('NFD').charCodeAt(0)-32;t+=CW[c]??((b?WB:WR)[k]??(b?WB:WR)[q]??556)}return t*z/1000},
+  wrap(s,w,z,b){const out=[];let l='';for(let word of clean(s).trim().split(' ')){while(d.width(word,z,b)>w){const cs=[...word],room=l?w-d.width(l+' ',z,b):w;let i=cs.length;while(i>0&&d.width(cs.slice(0,i).join(''),z,b)>room)i--;if(i<2&&l){out.push(l);l='';continue}i=Math.max(1,i);out.push((l?l+' ':'')+cs.slice(0,i).join(''));l='';word=cs.slice(i).join('')}
+    const t=l?l+' '+word:word;if(l&&d.width(t,z,b)>w){out.push(l);l=word}else l=t}if(l)out.push(l);return out},
+  cut(s,w,z,b){s=clean(s);if(d.width(s,z,b)<=w)return s;const c=[...s];while(c.length&&d.width(c.join('')+'…',z,b)>w)c.pop();return c.join('')+'…'},
+  text(s,x,y,z,o={}){s=clean(s);if(!s)return;const w=d.width(s,z,o.b);if(o.al==='r')x-=w;if(o.al==='c')x-=w/2;const c=rgb(o.c||'#231f1a');
+   if(!latin(s)&&raster){const r=raster(s,z,o.b);imgs.push({...r,c:o.c||'#231f1a'});ops.push(`q ${n(r.w)} 0 0 ${n(z*1.5)} ${n(x)} ${n(H-y-z*.42)} cm /I${imgs.length} Do Q`);return}
+   const h=[...s].map(k=>{const q=pdfCode(k)??63;return q.toString(16).padStart(2,'0')}).join('');ops.push(`BT ${c} rg /${o.b?'B':'R'} ${z} Tf ${n(x)} ${n(H-y)} Td <${h}> Tj ET`)},
+  lines(a,x,y,z,o={}){a.forEach((l,i)=>d.text(l,x,y+i*z*1.35,z,o));return y+a.length*z*1.35},
+  rect(x,y,w,h,fill,r=0,st){r=Math.min(r,w/2,h/2);const Y=H-y-h,k=r*.4477;
+   ops.push((fill?rgb(fill)+' rg ':'')+(st?rgb(st)+' RG .8 w ':'')+(r?`${n(x+r)} ${n(Y)} m ${n(x+w-r)} ${n(Y)} l ${n(x+w-k)} ${n(Y)} ${n(x+w)} ${n(Y+k)} ${n(x+w)} ${n(Y+r)} c ${n(x+w)} ${n(Y+h-r)} l ${n(x+w)} ${n(Y+h-k)} ${n(x+w-k)} ${n(Y+h)} ${n(x+w-r)} ${n(Y+h)} c ${n(x+r)} ${n(Y+h)} l ${n(x+k)} ${n(Y+h)} ${n(x)} ${n(Y+h-k)} ${n(x)} ${n(Y+h-r)} c ${n(x)} ${n(Y+r)} l ${n(x)} ${n(Y+k)} ${n(x+k)} ${n(Y)} ${n(x+r)} ${n(Y)} c h`:`${n(x)} ${n(Y)} ${n(w)} ${n(h)} re`)+(fill&&st?' B':fill?' f':' S'))},
+  poly(p,c,w=.8,dash=''){if(p.length)ops.push(`${rgb(c)} RG ${w} w 1 j [${dash}] 0 d `+p.map(([x,y],i)=>`${n(x)} ${n(H-y)} ${i?'l':'m'}`).join(' ')+' S [] 0 d')},
+  on(i,f){ops=pages[i];f()},
+  dry(f){const o=ops,k=imgs.length;ops=[];const r=f();ops=o;imgs.length=k;return r},
+  async save(title){
+   const enc=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255),parts=[],at=[];let len=0;const put=x=>{const u=typeof x==='string'?enc(x):x;parts.push(u);len+=u.length};
+   const zip=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+   const obj=(i,s)=>{at[i]=len;put(`${i} 0 obj\n${s}\nendobj\n`)},stream=async(i,dict,u)=>{const z=await zip(u);at[i]=len;put(`${i} 0 obj\n<<${dict}/Filter/FlateDecode/Length ${z.length}>>stream\n`);put(z);put('\nendstream\nendobj\n')};
+   const P=6,I=P+pages.length*2,hex=s=>'<FEFF'+[...Array(s.length)].map((_,i)=>s.charCodeAt(i).toString(16).padStart(4,'0')).join('')+'>';
+   put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(en)/ViewerPreferences<</DisplayDocTitle true>>>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>P+i*2+' 0 R').join(' ')}]>>`);
+   obj(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');obj(4,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');obj(5,`<</Title${hex(title)}/Creator(FMEA Reality Check)>>`);
+   for(let i=0;i<pages.length;i++){obj(P+i*2,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${P+i*2+1} 0 R/Resources<</Font<</R 3 0 R/B 4 0 R>>/XObject<<${imgs.map((_,j)=>`/I${j+1} ${I+j*2} 0 R`).join('')}>>>>>>`);await stream(P+i*2+1,'',enc(pages[i].join('\n')))}
+   for(let j=0;j<imgs.length;j++){const m=imgs[j],c=[1,3,5].map(i=>parseInt(m.c.slice(i,i+2),16));await stream(I+j*2,`/Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ${I+j*2+1} 0 R`,Uint8Array.from(c));await stream(I+j*2+1,`/Type/XObject/Subtype/Image/Width ${m.pw}/Height ${m.ph}/ColorSpace/DeviceGray/BitsPerComponent 8`,m.alpha)}
+   const x=len,N=I+imgs.length*2;put(`xref\n0 ${N}\n0000000000 65535 f \n`+Array.from({length:N-1},(_,i)=>String(at[i+1]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R/Info 5 0 R>>\nstartxref\n${x}\n%%EOF`);
+   const u=new Uint8Array(len);let o=0;for(const p of parts){u.set(p,o);o+=p.length}return u}};
+ return d}
+
+async function makeReport({A,set,files,sample,notes={},done={},date,raster}){
+ const d=pdfDoc(raster),C={bg:'#f8f1e1',panel:'#fffdf8',ink:'#231f1a',soft:'#665e51',line:'#dccfb4',hot:'#ff5a1f',warn:'#ffdc94',okbg:'#dcebdc',ok:'#1d4d3e',deep:'#efe4cb'},M=40,W=515,END=792,s={c:C.soft},b={b:1},t=tally(A);let y;
+ const page=()=>{d.page(C.bg);y=M},need=h=>{if(y+h>END)page()};
+ const tag=(w,st,x,y0,z=8.5)=>{const q=d.width(w,z,1)+14;d.rect(x,y0,q,z+7,{bad:C.hot,check:C.warn,ok:C.okbg}[st]||C.deep,20);d.text(w,x+7,y0+z+2,z,{b:1,c:st==='ok'?C.ok:st==='none'?C.soft:C.ink});return q};
+ const head=(x,gap=60)=>{need(gap+30);d.text(x,M,y+16,16,b);y+=30};
+ page();
+ d.text('FMEA Reality Check',M,y+10,11,b);d.text(date,M+W,y+10,9.5,{...s,al:'r'});d.poly([[M,y+20],[M+W,y+20]],C.line);y+=54;
+ y=d.lines(d.wrap(verdict(A),W,22,1),M,y,22,b)+2;
+ y=d.lines(d.wrap(sample?'Simulated machining example, not real production data.':'Files: '+files.join(', '),W,9.5),M,y,9.5,s)+8;
+ [[t.b,'contradiction'+(t.b===1?'':'s'),C.hot],[t.c,'worth checking',C.warn],[t.n,'failure mode'+(t.n===1?'':'s'),C.panel],[t.none,'check'+(t.none===1?'':'s')+' not run',C.panel]].forEach(([v,l,f],i)=>{if(!v)f=C.panel;const w=(W-36)/4,x=M+i*(w+12);d.rect(x,y,w,64,f,9,f===C.panel?C.line:null);d.text(String(v),x+13,y+33,27,b);d.text(l,x+13,y+51,9.5)});y+=80;
+ const g=gaps(A),G=g.slice(0,14);
+ if(G.length){const h=74+G.length*25+(g.length>14?14:0),x0=M+206,x1=M+W-30,X=v=>x0+(v-1)/9*(x1-x0);need(h);d.rect(M,y,W,h,C.panel,9,C.line);d.text('Occurrence ratings against your data',M+16,y+25,13,b);
+  d.rect(M+W-172,y+16,10,10,C.ink,5);d.text('FMEA says',M+W-158,y+24.5,9);d.rect(M+W-96,y+16,10,10,C.hot,2);d.text('Data suggests',M+W-82,y+24.5,9);
+  d.text('1 rare',x0-6,y+50,8.5,s);d.text('10 very frequent',x1+8,y+50,8.5,{...s,al:'r'});
+  G.forEach((r,i)=>{const o=r.f.o,e=r.est,ok=r.res.occurrence.st==='ok',cy=y+70+i*25,same=o===e?9:0;d.poly([[M+16,cy-12.5],[M+W-16,cy-12.5]],C.line,.5);d.text(d.cut(r.f.mode,168,9.5),M+16,cy+3.5,9.5);
+   for(let v=1;v<=10;v++)d.poly([[X(v),cy-8],[X(v),cy+8]],C.line,.6);if(!same)d.rect(Math.min(X(o),X(e)),cy-1.5,Math.abs(X(o)-X(e)),3,ok?'#b9a67f':C.hot);
+   d.rect(X(e)+same-8.5,cy-8.5,17,17,ok?C.panel:C.hot,3,ok?C.ink:null);d.text(String(e),X(e)+same,cy+3.2,9,{b:1,al:'c'});d.rect(X(o)-same-8.5,cy-8.5,17,17,C.ink,9);d.text(String(o),X(o)-same,cy+3.2,9,{b:1,al:'c',c:C.bg})});
+  if(g.length>14)d.text(`The 14 most important of ${g.length}. Every failure mode is in the table of checks.`,M+16,y+h-8,8.5,s);y+=h+24}
+ const chart=(f,x,y0,w,h)=>{const S=scale(f.chart),R=58,bh=h-16,X=i=>x+3+i/Math.max(1,S.v.length-1)*(w-R-6),Y=q=>y0+(S.hi-q)/(S.hi-S.lo)*bh;
+  if(S.cut>0){const cx=(X(S.cut-1)+X(S.cut))/2;d.rect(cx,y0,x+w-R-cx,bh,C.bg);d.text('After review',cx+4,y0+bh-4,8,s)}
+  S.ln.forEach(([q,l])=>{d.poly([[x,Y(q)],[x+w-R,Y(q)]],C.soft,.6,l==='Average'?'':'3 2.5');d.text(l,x+w-R+5,Y(q)-1,7.5,s);d.text(q.toFixed(S.dg),x+w-R+5,Y(q)+8,7.5,s)});
+  d.poly(S.v.map((q,i)=>[X(i),Y(q)]),C.ink,.8);S.v.forEach((q,i)=>{if(S.out(q))d.rect(X(i)-2.6,Y(q)-2.6,5.2,5.2,C.hot,3)});
+  d.text(S.from,x,y0+h-3,7.5,s);d.text(S.to,x+w-R,y0+h-3,7.5,{...s,al:'r'})};
+ const card=(f,y0)=>{const x=M+16,L=192,rx=x+L+24,rw=W-32-L-24;let a=y0+16,r=y0+16;
+  const q=tag(WORD[f.st],f.st,x,a);d.text(CAP[f.check],x+q+7,a+10.5,9,s);if(done[f.key])d.text('Reviewed',x+L,a+10.5,9,{c:C.ok,b:1,al:'r'});a+=33;
+  a=d.lines(d.wrap(f.title,L,13,1),x,a,13,b);a=d.lines(d.wrap(`${f.f.step?f.f.step+': ':''}${f.f.mode}${f.char?' ('+f.char+')':''}`,L,9.5),x,a+1,9.5,s)+5;
+  a=d.lines(d.wrap(f.ask,L,9.5,1),x,a,9.5,b)+3;for(const n of f.notes)a=d.lines(d.wrap(n,L,8.5),x,a,8.5,s)+2;
+  let fx=rx,fh=0;for(const[v,l]of f.facts){const ll=d.wrap(l,110,8.5),w=Math.max(d.width(v,15),...ll.map(k=>d.width(k,8.5)));if(fx>rx&&fx+w>rx+rw){fx=rx;r+=fh+8;fh=0}d.text(v,fx,r+13,15);d.lines(ll,fx,r+25,8.5,s);fh=Math.max(fh,22+ll.length*11.5);fx+=w+18}r+=fh+10;
+  if(f.chart){chart(f,rx,r,rw,130);r+=134}
+  if(f.gauge!=null){const m=Math.max(60,f.gauge*1.15),X=v=>rx+v/m*rw;r+=20;d.rect(rx,r,rw,24,'#c9b88f',4);d.rect(rx,r,X(f.lim)-rx,24,C.deep,4);d.rect(rx,r,X(10)-rx,24,C.okbg,4);d.rect(X(f.gauge)-2,r-5,4,34,C.hot,2);d.text(fmt(f.gauge,0)+'%',X(f.gauge),r-9,10,{b:1,al:'c'});d.text('10%',X(10),r+38,8.5,{...s,al:'c'});d.text(f.lim+'% limit',X(f.lim),r+38,8.5,{...s,al:'c'});r+=44}
+  let e=Math.max(a,r)+4;if(notes[f.key]){d.poly([[x,e],[M+W-16,e]],C.line,.6);d.text('Team note',x,e+15,9,b);e=d.lines(d.wrap(notes[f.key],W-110,9.5),x+62,e+15,9.5)+2}return e+6};
+ if(t.n){head(A.findings.length?'Where they disagree':'Findings',A.findings.length?200:0);if(!A.findings.length){d.text('None in the checks that could run. See below for what was not checked.',M,y+4,9.5,s);y+=26}}
+ for(const f of A.findings){const h=d.dry(()=>card(f,0));need(h);d.rect(M,y,W,h,C.panel,9,C.line);card(f,y);y+=h+12}
+ y+=12;const cols=[M+12,...CHECKS.map((_,i)=>M+128+i*97)],hd=()=>{['Failure mode',...CHECKS.map(c=>CAP[c])].forEach((c,i)=>d.text(c,cols[i],y+10,9,{...s,b:1}));y+=18};
+ if(t.n){head('Every check, failure by failure',90);d.lines(['“Not checked” means the evidence was missing. It never counts as a pass.'],M,y+2,9.5,s);y+=16;hd();
+  for(const r of A.rows){const m=d.wrap(r.f.mode,104,9,1),w=CHECKS.map(c=>d.wrap(r.res[c].why,88,8)),h=Math.max(m.length*12.2+22,...w.map(l=>l.length*10.8+31));if(y+h>END){page();hd()}
+   d.rect(M,y,W,h-3,C.panel,5);const e=d.lines(m,cols[0],y+15,9,b);d.text('Severity '+(r.f.s||'not given'),cols[0],e+1,8,s);
+   CHECKS.forEach((c,i)=>{const x=r.res[c];tag(x.word||WORD[x.st],x.st,cols[i+1],y+6,8);d.lines(w[i],cols[i+1],y+32,8,s)});y+=h}}
+ y+=16;const T=[['Severity that needs a control plan entry',set.sev+' or more'],['Detection rating that claims a strong check',set.det+' or less'],['Occurrence gap to report',set.gap+(set.gap===1?' point':' points')+' or more'],['Gage R&R limit',set.grr+'%']];
+ head('Limits used',150);d.rect(M,y,W,124,C.panel,9,C.line);T.forEach(([k,v],i)=>{d.text(k,M+16,y+21+i*16,9.5);d.text(v,M+W-16,y+21+i*16,9.5,{b:1,al:'r'})});d.poly([[M+16,y+79],[M+W-16,y+79]],C.line,.6);
+ d.text('Highest ppm',M+16,y+110,8.5,s);d.text('Occurrence',M+16,y+95,8.5,s);set.ppm.forEach((p,i)=>{if(i){const x=M+96+(i-1)*48;d.text(String(i+1),x,y+95,9,{b:1,al:'c'});d.text(p.toLocaleString('en'),x,y+110,8.5,{al:'c'})}});d.text('10',M+W-32,y+95,9,{b:1,al:'c'});d.text('higher',M+W-32,y+110,8.5,{al:'c'});y+=140;
+ const last=d.wrap('This is a screening aid. It raises questions for the FMEA team. It does not set ratings or certify compliance. Occurrence estimates assume roughly normal data, and one measured characteristic does not represent every cause of a failure.',W,9);need(last.length*12.2);d.lines(last,M,y+6,9,s);
+ const N=d.pages.length;d.pages.forEach((_,i)=>d.on(i,()=>{d.text('FMEA Reality Check'+(sample?' (simulated example)':''),M,820,8.5,s);d.text(`Page ${i+1} of ${N}`,M+W,820,8.5,{...s,al:'r'})}));
+ return d.save('FMEA Reality Check report')}
+</script>
+<script id="ui">
+{
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEYS=['fmea','plan','data','gage'],STEPS=['PFMEA','Control plan','Measurements','Gauge study','Limits','Results'];
+const ASK={fmea:['Start with your PFMEA','This is the only file you must add. It holds the failure modes, their ratings and the last review date.'],
+ plan:['Add your control plan','It gives the spec limits, and shows whether serious failures are controlled.'],
+ data:['Add your measurements','Readings from the process show how often a failure is likely, and whether the process has moved.'],
+ gage:['Add your gauge study','A Gage R&R study shows whether the gauge can really catch the failure.']};
+const MINI={fmea:[['Failure mode','Characteristic','Severity','Occurrence','Detection','Last review'],['Bore oversize','Bore diameter','8','2','4','12/01/2026'],['Face too rough','Surface finish','5','5','4','12/01/2026']],
+ plan:[['Characteristic','LSL','USL','Control method','Reaction plan'],['Bore diameter','24.98','25.02','Bore gauge, 5 per shift','Stop and re-set tool']],
+ data:[['Date','Characteristic','Value'],['14/01/2026','Bore diameter','25.011'],['14/01/2026','Bore diameter','25.008'],['15/01/2026','Bore diameter','25.013']],
+ gage:[['Characteristic','Part','Operator','Trial','Value'],['Bore diameter','P1','A','1','25.006'],['Bore diameter','P1','A','2','25.007'],['Bore diameter','P1','B','1','25.005']]};
+const COLS={fmea:'ID,Process step,Failure mode,Characteristic,Severity,Occurrence,Detection,Last review',plan:'Process step,Characteristic,LSL,USL,Control method,Reaction plan',data:'Date,Characteristic,Value',gage:'Characteristic,Part,Operator,Trial,Value'};
+let raw={},isSample=false,links={},notes={},done={},set=structuredClone(DEFAULTS),A={findings:[],rows:[]},D={},W={},step=-1,showAll=false,fresh=false;
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',5000)};
+const clear=()=>{raw={};links={};notes={};done={};isSample=false;showAll=false;run()};
+function loadSample(){const S=sampleTables();clear();isSample=true;for(const k in S)raw[k]={name:'Simulated example',sheets:[{name:'',rows:S[k]}],si:0};run()}
+const known=()=>{const c=[];for(const k of ['plan','fmea'])if(raw[k]?.tab?.map.char!=null)c.push(...records(raw[k].tab,k,set).out.map(x=>x.char));return[...new Set(c)]};
+const complete=k=>{const t=raw[k].tab;return FIELDS[k].need.every(f=>t.map[f]!=null)&&(k!=='data'||t.map.char!=null)||k==='data'&&t.wide?.length};
+const ready=()=>!!D.fmea?.length;
+function run(){
+ D={};W={};
+ for(const k of KEYS){const r=raw[k];if(!r)continue;const sh=r.sheets[r.si];if(!r.edited)r.tab=makeTab(sh.rows,k,sh.comma,k==='data'?known():[]);
+  if(!complete(k)){W[k]=['Some columns were not recognised. Choose the ones marked required below.'];r.open=true;continue}
+  const x=records(r.tab,k,set);D[k]=x.out;W[k]=x.warn;if(!x.out.length){W[k].push('No usable rows were found. Check the sheet and columns.');r.open=true;delete D[k]}else W[k].unshift(`${x.out.length} ${k==='fmea'?'failure mode':k==='plan'?'control':'reading'}${x.out.length===1?'':'s'} read`)}
+ A=analyse(D,set,links);paint();if(step>=0&&step<4)fileStep();stepper()}
+
+function go(s,push=true){
+ if(s>0&&!ready())s=raw.fmea||s<1?0:-1;
+ const dir=s>=step?'fwd':'back',id=s<0?'home':s<4?'file':s===4?'limits':'results',p=$('p-'+id);step=s;
+ for(const q of ['home','file','limits','results'])$('p-'+q).hidden=q!==id;
+ if(id==='file')fileStep();stepper();
+ p.classList.remove('fwd','back','enter');void p.offsetWidth;p.classList.add(dir);
+ if(id==='results'){p.classList.add('enter');clearTimeout(go.t);go.t=setTimeout(()=>p.classList.remove('enter'),4000)}
+ if(push)history.pushState({s},'');scrollTo(0,0);p.querySelector('h1').focus({preventScroll:true})}
+addEventListener('popstate',e=>go(e.state?.s??-1,false));
+function stepper(){$('stepper').hidden=step<0;$('where').textContent=step<0?'':`Step ${step+1} of 6: ${STEPS[step]}`;
+ $('steps').innerHTML||=STEPS.map((t,i)=>`<li><button data-go="${i}"><i></i><span>${t}</span></button></li>`).join('');
+ [...$('steps').children].forEach((li,i)=>{const b=li.firstChild,past=i<step,skip=past&&i<4&&!raw[KEYS[i]];li.className=past?'past':i===step?'now':'';b.disabled=i>0&&!ready();b.querySelector('i').textContent=past?(skip?'–':'✓'):i+1;b.setAttribute('aria-label',`${STEPS[i]}${skip?', skipped':past?', done':''}`);i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
+
+const mini=rows=>`<div class="scroll"><table class="mini"><thead><tr>${rows[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function fileStep(){
+ const k=KEYS[step],r=raw[k],good=!!D[k],opt=(v,t,s)=>`<option value="${v}" ${s?'selected':''}>${esc(t)}</option>`,input=`<input type="file" id="file-${k}" data-file="${k}" accept=".xlsx,.csv,.txt" aria-label="${FIELDS[k].title} file">`;
+ let left,right,more='';
+ if(!r){left=`<div class="drop" data-slot="${k}"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#231f1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h18l10 10v34H14z" fill="#ffdc94"/><path d="M32 5v10h10"/><path d="M28 41V25m-7 7 7-7 7 7"/></svg><h2>Drop your file here</h2><span class="fake">Choose a file</span><span class="soft small">Excel (.xlsx) or CSV</span>${input}</div>`;
+  right=`<div class="card"><h2>What it should look like</h2><p class="soft small">Your own headings and extra columns are usually fine.${k==='data'?' One column per characteristic works too.':''}</p>${mini(MINI[k])}<button class="link small" data-tpl="${k}">Copy these headings for a new sheet</button></div>`}
+ else{const head=r.sheets[r.si].rows[r.tab.row]||[],F=Object.keys(FIELDS[k].f).filter(f=>r.tab.map[f]!=null),body=r.sheets[r.si].rows.slice(r.tab.row+1,r.tab.row+5);
+  left=`<div class="card got ${fresh?'new':''}" data-slot="${k}">${good?'<span class="tick"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1d4d3e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 15l6 6L23 8"/></svg></span>':''}<span class="fname">${esc(r.name)}</span>${(W[k]||[]).map((w,i)=>`<p style="margin:2px 0" class="${i||!good?'':'soft'}">${esc(w)}</p>`).join('')}
+   <div class="row" style="margin-top:14px">${isSample?'<button data-act="own">Use my own files instead</button>':`<label class="btn" style="position:relative;overflow:hidden">Replace file<input type="file" data-file="${k}" id="file-${k}" accept=".xlsx,.csv,.txt" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label><button class="link" data-act="drop">Remove</button>`}</div></div>`;
+  right=`<div class="card"><h2>How it was read</h2>${r.tab.wide?.length?`<p>One column per characteristic: ${esc(r.tab.wide.map(w=>w[0]).join(', '))}</p>`:F.length?mini([F.map(f=>LABEL[f]),...body.map(x=>F.map(f=>x[r.tab.map[f]]??''))]):'<p>No columns recognised yet.</p>'}</div>`;
+  if(!isSample)more=`<details class="card" style="margin-top:20px;padding-block:8px" ${r.open?'open':''} id="cols"><summary>Something wrong? Change the columns</summary><div class="map" style="padding-block:8px 16px">${r.sheets.length>1?`<label>Sheet<select id="s-${k}" data-sheet="${k}">${r.sheets.map((s,i)=>opt(i,s.name,i===r.si)).join('')}</select></label>`:''}${Object.keys(FIELDS[k].f).map(f=>`<label>${LABEL[f]}${FIELDS[k].need.includes(f)?' (required)':''}<select id="m-${k}-${f}" data-map="${k}.${f}">${opt('','Not in this file',r.tab.map[f]==null)}${head.map((h,i)=>String(h).trim()?opt(i,h,r.tab.map[f]===i):'').join('')}</select></label>`).join('')}</div></details>`}
+ fresh=false;
+ const stop=!step&&!good;
+ $('p-file').innerHTML=`<h1 tabindex="-1">${ASK[k][0]}</h1><p class="lead">${esc(ASK[k][1])}${step?' You can skip this step.':''}</p><div class="file">${left}${right}</div>${more}<div class="row apart nav"><button data-go="${step-1}">Back</button><button class="${stop||good?'main':''}" data-go="${step+1}" ${stop?'disabled':''}>${good||!step?'Continue':r?'Continue without this file':'Skip this step'}</button></div>`}
+
+function paint(){
+ const{b,c,n,none}=tally(A),i=x=>`style="--i:${x}"`;
+ $('verdict').textContent=verdict(A);
+ $('source').textContent=isSample?'You are looking at a simulated machining example, not real production data.':'From '+KEYS.filter(k=>D[k]).map(k=>raw[k].name).join(', ')+'.';
+ $('sum').innerHTML=[[b,'contradiction'+(b===1?'':'s'),'h'],[c,'worth checking','w'],[n,'failure mode'+(n===1?'':'s'),''],[none,'check'+(none===1?'':'s')+' not run, evidence missing','']].map(([v,l,k],j)=>`<div class="${v?k:''}" ${i(j)}><b>${v}</b>${l}</div>`).join('');
+ const all=gaps(A),G=showAll?all:all.slice(0,10);
+ $('dial').innerHTML=all.length?`<div class="ends"><span>1 rare</span><span>10 very frequent</span></div>`+G.map((r,j)=>{const o=r.f.o,e=r.est,ok=r.res.occurrence.st==='ok',x=v=>(v-1)/9*100,same=o===e;
+  return`<button data-f="${ok?'':r.f.key+'occurrence'}" aria-label="${esc(r.f.mode)}: FMEA says ${o}, data suggests ${e}"><span>${esc(r.f.mode)}</span><span class="track" style="--i:${Math.min(j,10)}"><i class="${ok?'ok':''}" style="left:${x(Math.min(o,e))}%;width:${Math.abs(o-e)/9*100}%;transform-origin:${e<o?'right':'left'}"></i><b class="dat ${ok?'ok':''}" style="--a:${x(o)}%;--b:${x(e)}%;${same?'margin-left:1px':''}">${e}</b><b class="say" style="left:${x(o)}%;${same?'margin-left:-29px':''}">${o}</b></span></button>`}).join('')+(all.length>10?`<button data-all="1" style="display:block;text-decoration:underline">${showAll?'Show fewer':`Show all ${all.length}`}</button>`:''):'<p class="soft">No occurrence rating could be compared yet. This needs measurements, spec limits from a control plan, and a characteristic for each failure mode.</p>';
+ document.querySelector('[data-tab=findings]').textContent=`Findings (${A.findings.length})`;
+ $('findings').innerHTML=A.findings.map((f,j)=>`<article class="card ${done[f.key]?'done':''}" id="f-${f.key}" ${i(Math.min(j+4,8))}><div><span class="tag ${f.st}">${WORD[f.st]}</span> <span class="soft small">${CAP[f.check]}</span><h3 style="margin-top:12px">${esc(f.title)}</h3><p class="soft">${esc(f.f.step)}${f.f.step?': ':''}${esc(f.f.mode)}${f.char?' ('+esc(f.char)+')':''}</p><p class="ask">${esc(f.ask)}</p>${f.notes.map(t=>`<p class="soft small">${esc(t)}</p>`).join('')}</div>
+ <div><div class="facts">${f.facts.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>${f.chart?`<div class="chart" data-k="${f.key}"><svg role="img" aria-label="${esc(f.title)}. Readings in order for ${esc(f.char)}."></svg><div class="tip"></div></div>`:''}${f.gauge!=null?gauge(f):''}
+ <div class="row noprint" style="margin-top:12px;flex-wrap:nowrap"><input id="n-${f.key}" data-note="${f.key}" maxlength="600" placeholder="Team note (goes into the PDF)" aria-label="Team note" value="${esc(notes[f.key])}"><label class="row" style="flex:none"><input type="checkbox" id="d-${f.key}" data-done="${f.key}" ${done[f.key]?'checked':''}>Reviewed</label></div></div></article>`).join('')||`<p class="card">No findings in the checks that could run. Open “All checks” to see what was not checked.</p>`;
+ const chars=[...new Map([...(D.plan||[]),...(D.data||[])].map(x=>[norm(x.char),x.char])).values()].filter(Boolean),keys=new Set(chars.map(norm)),loose=A.rows.filter(r=>r.f.key in links||!keys.has(norm(r.char)));
+ $('linkcard').hidden=!(chars.length&&loose.length);
+ $('links').innerHTML=loose.map(r=>`<label>${esc(r.f.mode)}<select id="l-${r.f.key}" data-link="${r.f.key}"><option value="">${r.f.char?'As written: '+esc(r.f.char):'Not linked'}</option>${chars.map(c=>`<option ${links[r.f.key]===c?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>`).join('');
+ $('matrix').innerHTML=`<table class="stack"><thead><tr><th>Failure mode</th>${CHECKS.map(c=>`<th>${CAP[c]}</th>`).join('')}</tr></thead><tbody>${A.rows.map(r=>`<tr><td data-l="Failure"><b>${esc(r.f.mode)}</b><small>Severity ${r.f.s||'not given'}</small></td>${CHECKS.map(c=>{const x=r.res[c];return`<td data-l="${CAP[c]}"><span class="tag ${x.st}">${x.word||WORD[x.st]}</span><small style="margin-top:4px">${esc(x.why)}</small></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+ document.querySelectorAll('.chart').forEach(e=>{draw(e);ro.observe(e)})}
+const gauge=f=>{const m=Math.max(60,f.gauge*1.15),x=v=>v/m*100;return`<div class="gauge" style="background:linear-gradient(90deg,var(--okbg) 0 ${x(10)}%,var(--deep) ${x(10)}% ${x(f.lim)}%,#c9b88f ${x(f.lim)}%)" role="img" aria-label="Gauge error ${fmt(f.gauge,0)}% ${f.of}; limit ${f.lim}%"><i style="left:${x(f.gauge)}%"></i><span style="left:${x(10)}%">10%</span><span style="left:${x(f.lim)}%">${f.lim}% limit</span><span style="left:${x(f.gauge)}%;top:-32px;font-weight:600">${fmt(f.gauge,0)}%</span></div>`};
+function draw(el){
+ const f=A.findings.find(x=>x.key===el.dataset.k);if(!f)return;const svg=el.firstElementChild,W=el.clientWidth,H=250,R=86,B=24,{pts}=f.chart;if(!W||svg.dataset.w==W)return;svg.dataset.w=W;
+ const{ln,v,lo,hi,out,cut,dg,from,to}=scale(f.chart),x=i=>6+i/Math.max(1,v.length-1)*(W-R-12),y=q=>8+(hi-q)/(hi-lo)*(H-B-8),cx=cut>0?(x(cut-1)+x(cut))/2:0;
+ svg.innerHTML=(cx?`<rect x="${cx}" y="8" width="${W-R-cx}" height="${H-B-8}" fill="var(--bg)"/><text x="${cx+6}" y="${H-B-6}">After review</text>`:'')+ln.map(([q,t])=>`<line x1="0" x2="${W-R}" y1="${y(q)}" y2="${y(q)}" stroke="var(--soft)" ${t==='Average'?'':'stroke-dasharray="5 4"'}/><text x="${W-R+6}" y="${y(q)-1}">${t}</text><text x="${W-R+6}" y="${y(q)+13}">${q.toFixed(dg)}</text>`).join('')+`<polyline pathLength="1" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" points="${v.map((q,i)=>x(i).toFixed(1)+','+y(q).toFixed(1)).join(' ')}"/>`+v.map((q,i)=>out(q)?`<circle class="dot" cx="${x(i)}" cy="${y(q)}" r="5" fill="var(--hot)" stroke="var(--panel)" stroke-width="2"/>`:'').join('')+`<text x="0" y="${H-4}">${from}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${to}</text><circle class="h" r="5" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;
+ const tip=el.lastElementChild,h=svg.querySelector('.h');
+ svg.onpointermove=e=>{const i=Math.max(0,Math.min(v.length-1,Math.round((e.clientX-svg.getBoundingClientRect().left-6)/(W-R-12)*(v.length-1))));h.setAttribute('cx',x(i));h.setAttribute('cy',y(v[i]));h.setAttribute('visibility','visible');tip.textContent=`${v[i]}${isNaN(pts[i].t)?'':', '+day(pts[i].t)}`;tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,y(v[i])-38)+'px'};
+ svg.onpointerleave=()=>{tip.style.display='none';h.setAttribute('visibility','hidden')}}
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.isConnected?draw(e.target):ro.unobserve(e.target)));
+
+async function take(k,file){try{
+ if(!file)return;if(file.size>3e7)throw Error('This file is over 30 MB. Export only the rows you need.');
+ let sheets;if(/\.xlsx$/i.test(file.name))sheets=await readXlsx(await file.arrayBuffer());else if(/\.(csv|txt)$/i.test(file.name))sheets=[{name:'',...parseCsv(await file.text())}];else throw Error('Use an .xlsx or .csv file.');
+ sheets=sheets.filter(s=>s.rows.length>1);if(!sheets.length)throw Error('This file has no rows to read.');
+ let si=0,best=-1;sheets.forEach((s,i)=>{const q=findTable(s.rows,k).score;if(q>best){best=q;si=i}});
+ if(k==='fmea'){links={};notes={};done={}}
+ raw[k]={name:file.name,sheets,si};fresh=true;run();toast(`${file.name} loaded.`)}catch(e){toast(e.message||'This file could not be read.')}}
+$('p-file').onchange=e=>{const d=e.target.dataset;if(d.file)take(d.file,e.target.files[0]);if(d.sheet){const r=raw[d.sheet];r.si=+e.target.value;r.edited=false;r.open=true;run();$(e.target.id)?.focus()}
+ if(d.map){const[k,f]=d.map.split('.'),r=raw[k];r.edited=true;r.open=true;delete r.tab.wide;if(e.target.value==='')delete r.tab.map[f];else r.tab.map[f]=+e.target.value;const id=e.target.id;run();$(id)?.focus()}};
+for(const t of ['dragover','dragleave','drop'])document.addEventListener(t,e=>{e.preventDefault();const s=e.target.closest?.('[data-slot]');if(!s||isSample)return;s.classList.toggle('over',t==='dragover');if(t==='drop')take(s.dataset.slot,e.dataTransfer.files[0])});
+$('p-file').addEventListener('click',e=>{const a=e.target.dataset.act,k=KEYS[step],t=e.target.dataset.tpl;
+ if(t)copy(COLS[t].replace(/,/g,'\t'),'Headings copied. Paste them into the first row of a sheet.');
+ if(a==='own'){clear();go(0)}if(a==='drop'){delete raw[k];if(k==='fmea'){links={};notes={};done={}}run()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go)});
+$('home').onclick=()=>go(-1);$('how').onclick=()=>$('method').showModal();
+$('begin').onclick=()=>{if(isSample)clear();go(0)};$('sample').onclick=()=>{if(!isSample&&raw.fmea&&!confirm('Opening the example removes the files and notes you have added. Continue?'))return;loadSample();go(5)};
+$('again').onclick=()=>{if(!isSample&&!confirm('Remove these files and notes, and start again?'))return;clear();go(0)};
+const tab=t=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.tab===t);$('findings').hidden=t!=='findings';$('all').hidden=t!=='all'};
+$('tabs').onclick=e=>{if(e.target.dataset.tab)tab(e.target.dataset.tab)};
+$('dial').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){showAll=!showAll;return paint()}tab(b.dataset.f?'findings':'all');(b.dataset.f?$('f-'+b.dataset.f):$('tabs')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('links').onchange=e=>{const k=e.target.dataset.link;if(!k)return;e.target.value?links[k]=e.target.value:delete links[k];run();$('l-'+k)?.focus()};
+$('findings').addEventListener('input',e=>{const d=e.target.dataset;if(d.note)notes[d.note]=e.target.value;if(d.done){done[d.done]=e.target.checked;e.target.closest('article').classList.toggle('done',e.target.checked)}});
+
+function settings(){
+ const G=[['sev','Severity that needs a control plan entry','This rating or higher',1,10],['det','Detection rating that claims a strong check','This rating or lower',1,10],['gap','Occurrence gap to report','Points between the FMEA and the data',1,9],['grr','Gage R&R limit','Percent. Gauges above this are flagged',11,100]];
+ $('general').innerHTML=G.map(([k,t,u,a,b])=>`<label class="set"><span>${esc(t)}<small>${u}</small></span><input type="number" id="set-${k}" data-set="${k}" min="${a}" max="${b}" value="${set[k]}"></label>`).join('')+`<label class="set"><span>How to read 03/04/2026<small>Used when a file’s dates are unclear</small></span><select id="set-dmy" data-set="dmy"><option value="dmy" ${set.dmy==='dmy'?'selected':''}>3 April</option><option value="mdy" ${set.dmy==='mdy'?'selected':''}>4 March</option></select></label>`;
+ $('occ').innerHTML=set.ppm.map((p,i)=>i?`<label>Rating ${i+1}<input type="number" id="ppm-${i}" data-ppm="${i}" min="0" value="${p}"></label>`:'').join('')}
+$('settings').onchange=e=>{const d=e.target.dataset,v=+e.target.value;
+ if(d.set==='dmy')set.dmy=e.target.value;
+ else if(d.set){if(!(v>=+e.target.min&&v<=+e.target.max)){e.target.value=set[d.set];return toast(`Enter a number from ${e.target.min} to ${e.target.max}.`)}set[d.set]=v}
+ else if(d.ppm){const i=+d.ppm,n=[...set.ppm];n[i]=v;if(!e.target.value||n.some((q,j)=>j&&!(q>n[j-1]))){e.target.value=set.ppm[i];return toast('Each rating needs a higher defect rate than the one before it.')}set.ppm=n}
+ run();toast('Saved for this report.')};
+$('reset').onclick=()=>{set=structuredClone(DEFAULTS);settings();run();toast('Starting values restored.')};
+
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Your browser blocked copying.')}};
+$('copy').onclick=()=>copy(['FMEA Reality Check',$('source').textContent,verdict(A),'',...A.findings.flatMap((f,i)=>[`${i+1}. [${WORD[f.st]}] ${f.title}`,`   ${f.f.step}: ${f.f.mode}${f.char?' ('+f.char+')':''}`,`   Evidence: ${f.facts.map(x=>x.join(' ')).join('; ')}`,`   Ask: ${f.ask}`,...f.notes.map(n=>'   Caution: '+n),...(notes[f.key]?['   Team note: '+notes[f.key]]:[]),...(done[f.key]?['   Reviewed']:[]),'']),'Not checked:',...A.rows.flatMap(r=>CHECKS.filter(c=>r.res[c].st==='none').map(c=>`- ${r.f.mode}, ${CAP[c].toLowerCase()}: ${r.res[c].why}`)),'','This is a screening aid. It does not set ratings or certify compliance.'].join('\n'),'Report copied.');
+// Text in scripts the PDF fonts lack is drawn as a small image, so no words are lost
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const raster=(s,z,b)=>{const q=4,font=`${b?600:400} ${z*q}px Geist,"Segoe UI",system-ui,sans-serif`;cx.font=font;const pw=Math.max(1,Math.ceil(cx.measureText(s).width)),ph=Math.ceil(z*q*1.5);cv.width=pw;cv.height=ph;cx.font=font;cx.fillText(s,0,z*q*1.08);const a=cx.getImageData(0,0,pw,ph).data,alpha=new Uint8Array(pw*ph);for(let i=0;i<alpha.length;i++)alpha[i]=a[i*4+3];return{w:pw/q,pw,ph,alpha}};
+$('pdf').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Making your PDF…';try{
+ const now=new Date(),iso=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+ const u=await makeReport({A,set,notes,done,raster,sample:isSample,files:KEYS.filter(k=>D[k]).map(k=>raw[k].name),date:now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download=`FMEA-reality-check-${iso}.pdf`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast('PDF downloaded.')}
+ catch(x){console.error(x);toast('The PDF could not be made. Use Copy as text instead.')}b.disabled=false;b.textContent='Download PDF report'};
+settings();run();if(location.hash==='#example'){loadSample();go(5,false)}history.replaceState({s:step},'');
+}
+</script></body></html>

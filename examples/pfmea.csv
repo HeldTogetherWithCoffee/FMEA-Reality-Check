@@ -1,0 +1,8 @@
+ID,Process step,Failure mode,Characteristic,Severity,Occurrence,Detection,Last review
+1,OP10 Turn flange,Flange too thin,Flange thickness,6,3,3,2026-08-10
+2,OP20 Finish bore,"Bore oversize, loose bearing",Bore diameter,8,2,3,2026-08-10
+3,OP30 Cut seal groove,"Groove too wide, seal leaks",Groove width,7,3,4,2026-08-10
+4,OP40 Tap thread,Thread out of tolerance,Pitch diameter,7,3,2,2026-08-10
+5,OP50 Drill cross-hole,Burr left in oil passage,Cross-hole burr,9,4,6,2026-08-10
+6,OP60 Grind face,Face too rough,Face roughness Ra,5,5,4,2026-08-10
+7,OP70 Press bearing,Bearing not fully seated,Press depth,8,3,3,2026-08-10
