@@ -47,7 +47,11 @@ So I fixed those parts and tested again, on sensors I had kept aside.
 
 ![False alarms before and after the fixes, and planted problems caught](docs/images/benchmark.png)
 
-That is 16 public datasets in total: NIST reference data, a Minitab gauge study, piston rings, a chip factory and an ore plant. **[The benchmark](benchmark/README.md)** has every source, the things it still gets wrong, and the script to run it yourself.
+I also checked it against data where the answer was already known. That makes 16 public datasets in total, and here is how each one went:
+
+![Scoreboard of the 16 public datasets with the result for each: 14 good and 2 mixed](docs/images/datasets.png)
+
+**[The benchmark](benchmark/README.md)** has every source, the things it still gets wrong, and the script to run it yourself.
 
 ## Try it on your own files
 

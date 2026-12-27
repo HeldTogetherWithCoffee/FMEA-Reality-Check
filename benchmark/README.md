@@ -4,7 +4,9 @@ It is easy to build a tool that works on data you made up. So I went looking for
 
 One thing up front: I could not find a public PFMEA that comes with its own process data. Companies don't share those. So nobody can test the whole tool in one go, me included. What I could do is test each calculation on its own.
 
-I used **16 public datasets**, in two groups.
+I used **16 public datasets**, in two groups. Here is the short version. "Good" and "mixed" are my own calls, and the details are below.
+
+![Scoreboard of the 16 public datasets with the result for each: 14 good and 2 mixed](../docs/images/datasets.png)
 
 ## 1. Data where the answer is known
 
