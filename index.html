@@ -24,7 +24,7 @@ select,input{width:100%}input[type=checkbox]{width:22px;min-height:22px;accent-c
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.apart{justify-content:space-between}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.6vw,30px)}
 .bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
-.bar .wrap{align-items:flex-end;padding-block:12px 0}.bar .link{margin-bottom:4px}.tools{display:flex;gap:6px}.tool{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:none;padding:10px 18px;margin-bottom:-1px;font-size:16px}.tool[aria-current]{background:var(--bg);font-weight:600;box-shadow:inset 0 3px 0 var(--hot)}a.tool{text-decoration:none}
+.bar .wrap{align-items:flex-end;padding-block:12px 0}.bar .link{margin-bottom:4px}.tools{display:flex;gap:6px}.tool{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:none;padding:10px 18px;margin-bottom:-1px;font-size:16px}.tool[aria-current]{background:var(--bg);font-weight:600;box-shadow:inset 0 3px 0 var(--hot)}.tool:disabled{color:#8b8171;background:#efe5cf;cursor:not-allowed;opacity:1}
 
 .steps{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .steps li{position:relative;text-align:center}
@@ -100,7 +100,7 @@ dialog{border:0;border-radius:16px;background:var(--panel);color:inherit;max-wid
 @media print{.noprint,.bar,.steps,#where,.nav{display:none!important}article,.card{break-inside:avoid}*{print-color-adjust:exact}}
 </style></head><body>
 
-<header class="bar"><div class="wrap"><nav class="tools" aria-label="Tools"><button class="tool" id="home" aria-current="page">FMEA Reality Check</button><a class="btn tool" href="https://heldtogetherwithcoffee.github.io/FMEA-Search-Engine/">FMEA Blind Spots</a></nav><button class="link" id="how">How it decides</button></div></header>
+<header class="bar"><div class="wrap"><nav class="tools" aria-label="Tools"><button class="tool" id="home" aria-current="page">FMEA Reality Check</button><button class="tool" disabled>Coming soon</button></nav><button class="link" id="how">How it decides</button></div></header>
 <nav class="wrap" id="stepper" aria-label="Steps" hidden><ol class="steps" id="steps"></ol><p id="where" class="small"></p></nav>
 
 <main class="wrap">

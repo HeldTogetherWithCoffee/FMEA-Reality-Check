@@ -86,11 +86,9 @@ If there isn't enough evidence, it says **Not checked**. It never treats silence
 - It still gets things wrong. In 2,000 simulated healthy processes it wrongly called 36 a contradiction and marked 52 as worth checking.
 - I have not tried it on many real company PFMEA templates yet. If yours breaks it, I'd like to know.
 
-## The second tool
+## What's next
 
-This one asks whether your ratings are right. **[FMEA Blind Spots](https://heldtogetherwithcoffee.github.io/FMEA-Search-Engine/)** asks what you left out. It puts 15,533 real vehicle recalls next to your FMEA, so your team can see how similar parts have failed.
-
-It is the second tab on the page, and it has [its own repo](https://github.com/HeldTogetherWithCoffee/FMEA-Search-Engine).
+The page has tabs, because more quality tools are coming. The second one is greyed out until it is ready.
 
 ## For the curious
 
